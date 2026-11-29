@@ -1,3 +1,7 @@
 __pycache__/
 renders/
 .kit/
+shots/reel/src/
+shots/reel/*.png
+shots/reel/*.mp4
+__pycache__/
