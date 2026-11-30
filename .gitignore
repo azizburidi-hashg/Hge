@@ -8,3 +8,6 @@ __pycache__/
 shots/reel2/src/
 shots/reel2/*.png
 shots/reel2/*.mp4
+shots/reel2/ai/
+shots/reel2/img/
+shots/reel/reel-nomusic.mp4

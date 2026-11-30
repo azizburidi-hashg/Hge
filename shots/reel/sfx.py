@@ -66,8 +66,8 @@ t = np.arange(n) / SR
 bed = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.4 * t) * 0.3 + np.sin(2 * np.pi * 110.2 * t) * 0.15)
 bed *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * t)
 fade = np.clip(t / 1.5, 0, 1) * np.clip((DUR - t) / 1.0, 0, 1)
-L += bed * fade * 0.05
-R += bed * fade * 0.05
+L += bed * fade * 0.0  # no tonal bed: no music
+R += bed * fade * 0.0
 
 for c in (CUT[1], CUT[3], CUT[5]):                         # into the street, the summary, the finished building
     add(whoosh(), c - 0.55, 0.32, -0.3)
