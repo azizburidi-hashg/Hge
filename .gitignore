@@ -5,3 +5,6 @@ shots/reel/src/
 shots/reel/*.png
 shots/reel/*.mp4
 __pycache__/
+shots/reel2/src/
+shots/reel2/*.png
+shots/reel2/*.mp4
