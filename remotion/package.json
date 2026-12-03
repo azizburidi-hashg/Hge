@@ -1,0 +1,21 @@
+{
+  "name": "hge-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion project for the Blender Kit: 2D motion graphics, captions and Arabic text overlays",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.8.3"
+  }
+}
