@@ -1,3 +1,6 @@
 __pycache__/
 renders/
 .kit/
+raw/
+exports/
+.reels/
