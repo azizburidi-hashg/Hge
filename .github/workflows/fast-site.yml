@@ -1,0 +1,28 @@
+# Publishes fast-site/public to GitHub Pages. The site is prebuilt and committed, so this only uploads files (seconds).
+# One-time: repo Settings > Pages > Source: "GitHub Actions".
+name: Deploy fast site
+on:
+  push:
+    paths: ["fast-site/public/**", ".github/workflows/fast-site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: fast-site/public
+      - id: d
+        uses: actions/deploy-pages@v4
