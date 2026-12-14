@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OM exam prep</title>
+<meta name="claude:search" content="A study guide for four Operations Management chapters: process strategies, location strategies, layout strategies and supply chain management. Each chapter gives the exact slide wording, a plain explanation and examples, followed by worked formulas, flip flashcards and a scored multiple-choice quiz. Dark navy page with sky-blue and pink highlights, like a revision sheet or exam cram notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f50;--bg3:#143a61;--ink:#f3f8fc;--dim:#b7cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--line:#24507c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 6px}
+h3{font-size:21px;margin:34px 0 10px;color:var(--sky)}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:8px 0;max-width:72ch}
+a{color:var(--sky)}
+.sub{color:var(--dim);font-size:18px;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:#071c31;border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:99px;border:1px solid var(--line);font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--bg3);outline:2px solid var(--sky)}
+.alt{background:var(--bg2)}
+.chap{color:var(--pink);font-weight:600;font-size:17px;margin-bottom:6px}
+.big{font-size:19px;color:var(--dim);max-width:70ch}
+.def{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:#0c2a49}
+.alt .def{background:#0c2846}
+.def b.t{display:block;font-size:18px;margin-bottom:6px}
+.q{font-size:18px;line-height:1.5;border-inline-start:4px solid var(--sky);padding-inline-start:12px;margin:6px 0 10px}
+.q::before{content:"Slide words";display:block;font-size:13px;color:var(--sky);font-weight:600;margin-bottom:2px}
+.easy{color:var(--dim)}
+.easy::before{content:"Simple: ";color:var(--ink);font-weight:600}
+.ex{color:var(--dim)}
+.ex::before{content:"Example: ";color:var(--pink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+ol,ul{margin:6px 0;padding-inline-start:24px}
+li{margin:3px 0}
+.list{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#0c2a49}
+.alt .list{background:#0c2846}
+.list h4{margin-top:0}
+.n{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;font-weight:800;margin-inline-end:8px}
+.tip{background:#3a1430;border:1px solid #7a2a55;border-radius:12px;padding:12px 16px;margin:12px 0}
+.tip::before{content:"Memory trick";display:block;color:var(--pink);font-weight:800;font-size:14px}
+.warn{background:#2c2a12;border:1px solid #6d6522;border-radius:12px;padding:12px 16px;margin:12px 0;color:#f3edc4}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start;vertical-align:top}
+th{color:var(--sky);font-weight:600}
+.math{background:#061a2e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:17px;margin:10px 0;overflow-x:auto}
+.math .f{color:var(--sky);font-weight:600}
+.ans{color:var(--pink);font-weight:800}
+/* hero matrix */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+.mx .h{color:var(--dim);font-weight:600;text-align:center;align-self:end;padding:4px}
+.mx .r{color:var(--dim);font-weight:600;writing-mode:horizontal-tb;padding:8px 6px 8px 0;max-width:9em;align-self:center}
+.mx .c{border-radius:12px;padding:12px;min-height:96px;line-height:1.35;hyphens:auto;overflow-wrap:break-word}
+.mx .c b{display:block;font-size:16px;margin-bottom:3px}
+.c.on{background:var(--sky);color:#06223b}
+.c.hot{background:var(--pink);color:#fff}
+.c.off{background:#13365a;color:var(--dim)}
+.c.bad{background:#2a1220;color:#ffb3c8;border:1px dashed var(--pink)}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps span{background:var(--bg3);border-radius:99px;padding:8px 14px;font-size:15px}
+/* flow strip */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.flow i{color:var(--pink);font-style:normal;font-weight:800}
+/* flashcards & quiz */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.pri{background:var(--sky);color:#06223b;border-color:var(--sky);font-weight:800}
+button.pk{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:800}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);min-height:230px;background:#0c2a49;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.card .k{color:var(--dim);font-size:14px}
+.card .front{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.card .back{font-size:19px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.meta{color:var(--dim);font-size:15px}
+.qq{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#0c2846}
+.qq p{font-weight:600;font-size:17.5px;margin-top:0}
+.qq label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin:6px 0;cursor:pointer;min-height:44px}
+.qq input{width:20px;height:20px;margin-top:3px;accent-color:var(--sky);flex:none}
+.qq label.right{background:#0f4a3a;border-color:#3fcf9a}
+.qq label.wrong{background:#4a1328;border-color:var(--pink)}
+.why{color:var(--dim);margin-top:8px;display:none}
+.done .why{display:block}
+.score{font-size:30px;font-weight:800;color:var(--sky)}
+.check li{list-style:none;margin:8px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--pink);flex:none}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sky)}.stack td:empty{display:none}.mx{font-size:12.5px}.mx .c{padding:8px;min-height:80px}.mx .c b{font-size:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>Operations Management exam prep</h1>
+<p class="sub">Chapters 7, 8, 9 and 11 of Heizer, Render &amp; Munson. Every definition is written <b>exactly as it is on the slides</b>, then explained simply with an example.</p>
+<div class="steps"><span>1. Read each chapter</span><span>2. Do the formulas</span><span>3. Flashcards</span><span>4. Quiz until 90%+</span></div>
+</div>
+<div>
+<div class="mx" aria-label="Volume and variety matrix from chapter 7">
+<div></div><div class="h">Low volume</div><div class="h">Repetitive process</div><div class="h">High volume</div>
+<div class="r">High variety<br>one or few units per run</div>
+<div class="c on"><b>Process focus</b>projects, job shops (machine, print, hospitals, restaurants)</div>
+<div class="c off"></div>
+<div class="c hot"><b>Mass customization</b>difficult to achieve, but huge rewards. Dell</div>
+<div class="r">Changes in modules<br>modest runs</div>
+<div class="c off"></div>
+<div class="c on"><b>Repetitive</b>autos, motorcycles, home appliances</div>
+<div class="c off"></div>
+<div class="r">Changes in attributes<br>long runs only</div>
+<div class="c bad"><b>Poor strategy</b>both fixed and variable costs are high</div>
+<div class="c off"></div>
+<div class="c on"><b>Product focus</b>commercial baked goods, steel, glass. Cheetos</div>
+</div>
+<div class="axis"><span>↑ Variety (flexibility)</span><span>Volume →</span></div>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#ch7">Ch 7 Process</a><a href="#ch8">Ch 8 Location</a><a href="#ch9">Ch 9 Layout</a><a href="#ch11">Ch 11 Supply chain</a><a href="#formulas">Formulas</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#night">Night before</a>
+</div></nav>
+
+<!-- ================= CHAPTER 7 ================= -->
+<section class="band" id="ch7"><div class="wrap">
+<div class="chap">Chapter 7</div>
+<h2>Process strategies</h2>
+<p class="big">The big idea: <b>how</b> you make the product or service. Pick the process that fits your <b>volume</b> and <b>variety</b>.</p>
+
+<div class="list"><h4>Learning objectives (what he can ask)</h4>
+<ol><li>7.1 Describe four process strategies</li><li>7.2 Compute crossover points for different processes</li><li>7.3 Use the tools of process analysis</li><li>7.4 Describe customer interaction in service processes</li><li>7.5 Identify recent advances in production technology</li></ol></div>
+
+<h3>Process strategy</h3>
+<div class="def"><b class="t">Process strategy (objective)</b>
+<div class="q">The objective is to create a process to produce offerings that meet customer requirements within cost and other managerial constraints</div>
+<p class="easy">Build a way of producing that gives customers what they want without breaking the budget.</p></div>
+
+<div class="grid">
+<div class="list"><h4>Process strategies: how to produce a product or provide a service that</h4><ul><li>Meets or exceeds customer requirements</li><li>Meets cost and managerial goals</li></ul></div>
+<div class="list"><h4>Has long term effects on</h4><ul><li>Efficiency and production flexibility</li><li>Costs and quality</li></ul><p class="ex">Tesla designs flexible production systems to quickly adjust for new models (Model 3, Cybertruck).</p></div>
+</div>
+
+<h3><span class="n">4</span>Four basic strategies</h3>
+<p>Process focus · Repetitive focus · Product focus · Mass customization. <i>"Within these basic strategies there are many ways they may be implemented."</i></p>
+<div class="tip">"<b>P-R-P-M</b>": <b>P</b>rocess, <b>R</b>epetitive, <b>P</b>roduct, <b>M</b>ass customization. They go from low volume / high variety to high volume / low variety, and mass customization tries to get both.</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Strategy</th><th>Slide words</th><th>Cost</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><b>Process focus</b></td><td>Facilities are organized around specific activities or processes · General purpose equipment and skilled personnel · High degree of product flexibility · Product flows may vary considerably making planning and scheduling a challenge</td><td>Typically high variable costs and low equipment utilization</td><td>Hospital (each patient needs unique care), machine shop making one-off parts</td></tr>
+<tr><td><b>Repetitive focus</b></td><td>Facilities often organized as assembly lines · Characterized by modules with parts and assemblies made previously · Modules may be combined for many output options</td><td>Less flexibility than process-focused facilities but more efficient</td><td>Toyota / Ford car assembly lines, IKEA, McDonald's (standardised, repetitive, to deliver consistency), Harley-Davidson</td></tr>
+<tr><td><b>Product focus</b></td><td>Facilities are organized by product · High volume but low variety of products · Long, continuous production runs enable efficient processes · Generally less skilled labor</td><td>Typically high fixed cost but low variable cost</td><td>Coca-Cola bottling plants, oil refineries</td></tr>
+<tr><td><b>Mass customization</b></td><td>The rapid, low-cost production of goods and service to satisfy increasingly unique customer desires · Combines the flexibility of a process focus with the efficiency of a product focus</td><td>Low cost, but difficult to achieve</td><td>Nike "By You" sneakers, Dell PCs built to order, Zara</td></tr>
+</tbody></table></div>
+<div class="tip">Costs flip: <b>Process focus = high Variable</b> cost. <b>Product focus = high Fixed</b> cost (expensive machines), low variable cost. The "Poor strategy" box has <b>both</b> high.</div>
+
+<div class="grid">
+<div class="list"><h4><span class="n">5</span>Mass customization needs</h4><ul><li>Imaginative product design (e.g. different RAM for laptops)</li><li>Flexible process design (e.g. workers assemble different configurations)</li><li>Tightly controlled inventory management</li><li>Tight schedules</li><li>Responsive partners in the supply chain</li></ul><p class="ex">Zara designs and makes new clothing lines in weeks thanks to flexible production and supplier integration.</p></div>
+<div class="list"><h4>Focused processes</h4><ul><li>Focus brings efficiency</li><li>Focus on depth of product line rather than breadth</li><li>Focus can be: Customers (e.g. Aramex fast delivery) · Products · Service · Technology</li></ul><p class="ex">FedEx focuses on fast, reliable shipping, not general logistics consulting. A restaurant focuses on sushi instead of all cuisines.</p></div>
+</div>
+
+<h3>Selection of equipment and flexibility</h3>
+<div class="grid">
+<div class="list"><h4><span class="n">6</span>Selection of equipment: important factors</h4>
+<p>Decisions can be complex as alternate methods may be available (e.g. oven or high-speed bread line).</p>
+<ul><li>Cost</li><li>Cash flow</li><li>Market stability</li><li>Quality</li><li>Capacity</li><li>Flexibility</li></ul>
+<div class="tip" style="margin-bottom:0">"<b>C</b>an <b>C</b>ash <b>M</b>ake <b>Q</b>uality <b>C</b>ars <b>F</b>ast?" = Cost, Cash flow, Market stability, Quality, Capacity, Flexibility.</div></div>
+<div class="def"><b class="t">Flexibility</b>
+<div class="q">Flexibility is the ability to respond with little penalty in time, cost, or customer value</div>
+<ul><li>May be a competitive advantage</li><li>May be difficult and expensive</li><li>Without it, change may mean starting over</li></ul>
+<p class="ex">Amazon's warehouses use flexible automation to switch between products as demand changes daily.</p></div>
+</div>
+
+<h3>Process analysis and design (tools)</h3>
+<div class="list"><h4><span class="n">4</span>Questions to ask</h4><ul><li>Is the process designed to achieve a competitive advantage?</li><li>Does the process eliminate steps that do not add value?</li><li>Does the process maximize customer value?</li><li>Will the process win orders?</li></ul><p class="ex">Starbucks studied its coffee-serving process to cut waiting time without hurting quality.</p></div>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tool</th><th>Slide words</th><th>Simple</th></tr></thead>
+<tbody>
+<tr><td><b>Flowchart</b></td><td>Shows the movement of materials (Harley-Davidson flowchart)</td><td>Drawing of how materials move</td></tr>
+<tr><td><b>Time-function mapping</b></td><td>Shows flows and time frame</td><td>Flowchart + time (sequence and how long)</td></tr>
+<tr><td><b>Value-stream mapping (VSM)</b></td><td>Where value is added in the entire production process, including the supply chain · Extends from the customer back to the suppliers</td><td>Shows value-added vs wasted time, across the whole supply chain (used in Toyota's lean manufacturing)</td></tr>
+<tr><td><b>Service blueprinting</b></td><td>Focuses on the customer and provider interaction · Defines three levels of interaction · Each level has different management issues · Identifies potential failure points</td><td>A map of a service showing what the customer sees and what happens behind the scenes</td></tr>
+</tbody></table></div>
+
+<div class="grid">
+<div class="list"><h4><span class="n">9</span>Value-stream mapping steps</h4><ol>
+<li>Begin with symbols for customer, supplier, and production to ensure the big picture</li>
+<li>Enter customer order requirements</li>
+<li>Calculate the daily production requirements</li>
+<li>Enter the outbound shipping requirements and delivery frequency</li>
+<li>Determine inbound shipping method and delivery frequency</li>
+<li>Add the process steps (i.e., machine, assemble) in sequence, left to right</li>
+<li>Add communication methods, add their frequency, and show the direction with arrows</li>
+<li>Add inventory quantities between every step of the entire flow</li>
+<li>Determine total working time (value-added time) and delay (non-value-added time)</li></ol></div>
+<div class="list"><h4>The VSM example on the slide</h4>
+<p>Customer needs 500 each day (monthly forecast 11,000). Steps: Machine → Component mounting → Assemble → Test → Package.</p>
+<p><b>Non-value-added time = 26 days</b><br><b>Value-added time = 140 seconds</b></p>
+<p class="easy">Large inventories sit between the steps, so the time that actually adds value is tiny compared to the whole process. That is the waste VSM exposes.</p></div>
+</div>
+
+<h4>Service blueprint: how to read it</h4>
+<p>The restaurant blueprint on the slide has these rows, top to bottom:</p>
+<div class="flow"><span>Physical evidence</span><i>›</i><span>Customer actions</span><i>›</i><span>— line of interaction —</span><i>›</i><span>Onstage actions</span><i>›</i><span>— line of visibility —</span><i>›</i><span>Backstage actions</span><i>›</i><span>— line of internal interaction —</span><i>›</i><span>Support processes</span></div>
+<p class="ex">Customer: visits restaurant → sits at table → orders meal → eats meal → pays. Onstage: greets customer, shows table, provides suggestions and takes order, delivers meal. Backstage: assigns waiter, adds order to queue, prepares food, processes payment. Support: scheduling system, kitchen appliances, point of sale system.</p>
+<p>The car-service blueprint (Figure 7.7) has 4 stages: <b>Personal Greeting → Service Diagnosis → Perform Service → Friendly Close</b>, plus <b>physical attributes to support service</b> (parking adequate, signage clear, shop cleanliness, car delivered clean…) and <b>poka-yokes to address potential failure points</b>. A <b>poka-yoke</b> is a foolproof check, e.g. a bell in the driveway in case customer arrival was unnoticed, a checklist review, the customer approves the invoice, or the customer inspects the car.</p>
+
+<h3><span class="n">9</span>Production technology</h3>
+<p>Machine technology · AISs · Process control · Vision systems · Robots · ASRSs · AGVs · FMSs · CIM</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Technology</th><th>Slide words</th></tr></thead>
+<tbody>
+<tr><td><b>Machine technology</b> (e.g. CNC: computer numerical control)</td><td>Increased precision, productivity, and flexibility · Reduced environmental impact · <b>Additive manufacturing</b> produces products by adding material, not removing it · Supports innovative product design, minimal custom tooling required, minimal assembly time, low inventory, and reduced time to market</td></tr>
+<tr><td><b>Automatic identification systems (AISs) and RFID</b> (bar codes and RFID)</td><td>Improved data acquisition · Reduced data entry errors · Increased speed · Increased scope of process automation</td></tr>
+<tr><td><b>Process control</b></td><td>Real-time monitoring and control of processes: Sensors collect data · Devices read data on periodic basis · Measurements translated into digital signals then sent to a computer · Computer programs analyze the data · Resulting output may take numerous forms</td></tr>
+<tr><td><b>Vision systems</b></td><td>Particular aid to inspection · Consistently accurate · Never bored · Modest cost · Superior to individuals performing the same tasks</td></tr>
+<tr><td><b>Robots</b></td><td>Perform monotonous or dangerous tasks · Perform tasks requiring significant strength or endurance · Generally enhanced consistency and accuracy</td></tr>
+<tr><td><b>Automated storage and retrieval systems (ASRSs)</b></td><td>Automated placement and withdrawal of parts and products · Reduced errors and labor · Particularly useful in inventory and test areas of manufacturing firms</td></tr>
+<tr><td><b>Automated guided vehicles (AGVs)</b></td><td>Electronically guided and controlled carts · Used for movement of products and/or individuals</td></tr>
+<tr><td><b>Flexible manufacturing systems (FMSs)</b></td><td>Computer controls both the workstation and the material handling equipment · Enhance flexibility and reduced waste · Can economically produce low volume but high variety · Reduced changeover time and increased utilization · Stringent communication requirement between components</td></tr>
+<tr><td><b>Computer-integrated manufacturing (CIM)</b></td><td>Extend flexible manufacturing: Backward to engineering and inventory control · Forward into warehousing and shipping · Can also include financial and customer service areas · Reducing the distinction between low-volume/high-variety, and high-volume/low-variety production</td></tr>
+</tbody></table></div>
+<div class="tip">FMS vs CIM: <b>FMS</b> = computer controls the <i>machines + material handling</i>. <b>CIM</b> = FMS <i>extended</i> backward (engineering, inventory) and forward (warehousing, shipping). CIM is the bigger one.</div>
+<p class="meta">Opening case: <b>Harley-Davidson</b>, the only major U.S. motorcycle company. Emphasizes quality and lean manufacturing, uses a Materials as Needed (MAN) system, many variations possible, tightly scheduled repetitive production.</p>
+</div></section>
+
+<!-- ================= CHAPTER 8 ================= -->
+<section class="band alt" id="ch8"><div class="wrap">
+<div class="chap">Chapter 8</div>
+<h2>Location strategies</h2>
+<p class="big">The big idea: <b>where</b> to put the facility. It is long-term and hard to undo, so analyze carefully with factor rating, cost-volume and center of gravity.</p>
+
+<div class="list"><h4>Learning objectives</h4><ol>
+<li>8.1 Identify and explain seven major factors that affect location decisions</li><li>8.2 Compute labor productivity</li><li>8.3 Apply the factor-rating method</li><li>8.4 Complete a locational cost-volume analysis graphically and mathematically</li><li>8.5 Use the center-of-gravity method</li><li>8.6 Understand the differences between service- and industrial-sector location analysis</li></ol></div>
+
+<h3>The strategic importance of location</h3>
+<div class="grid">
+<div class="list"><h4>Why it matters</h4><ul><li>One of the most important decisions a firm makes</li><li>Increasingly global in nature</li><li>Significant impact on fixed and variable costs</li><li>Decisions made relatively infrequently</li><li>Long-term decisions</li><li>Once committed to a location, many resource and cost issues are difficult to change</li></ul></div>
+<div class="def"><b class="t">Objective of location strategy</b>
+<div class="q">The objective of location strategy is to maximize the benefit of location to the firm</div>
+<p><b>Options include</b> (3): Expanding existing facilities · Maintain existing and add sites · Closing existing and relocating</p></div>
+</div>
+<div class="list" style="margin-top:14px"><h4>Location and costs</h4><ul><li>Location decisions require careful consideration</li><li>Once in place, location-related costs are fixed in place and difficult to reduce (e.g. a factory in a region with high energy cost, unskilled labour and high expense)</li><li>Effort spent determining optimal facility location is a good investment</li></ul></div>
+
+<h3><span class="n">7</span>Factors that affect location decisions</h3>
+<p>"Globalization adds to complexity." One approach is to <b>identify key success factors (KSFs)</b>.</p>
+<div class="list"><h4><span class="n">5</span>Drivers of globalization</h4><ul><li>Market economics (more competition, easier investment, trade barriers falling)</li><li>Better international communication</li><li>Rapid, reliable transportation</li><li>Ease of capital flow</li><li>Differing labor costs</li></ul></div>
+
+<div class="grid" style="margin-top:14px">
+<div class="def"><b class="t">1. Labor productivity</b><p class="easy">Cheap wages are not enough: what matters is labor cost <b>per unit</b> (wage ÷ units made). See the formula section.</p></div>
+<div class="def"><b class="t">2. Exchange rates and currency risks</b><ul><li>Can have a significant impact on costs</li><li>Rates change over time</li></ul><div class="q">Operational hedging – shift production as exchange rates change</div></div>
+<div class="def"><b class="t">3. Costs</b><div class="q">Tangible – easily measured costs such as utilities, labor, materials, taxes</div><div class="q">Intangible – not as easy to quantify and include education, public transportation, community, quality-of-life</div><p>Location decisions based on costs alone can create difficult ethical situations.</p></div>
+<div class="def"><b class="t">4. Political risk, values, and culture</b><ul><li>National, state, local governments' attitudes toward private and intellectual property, zoning, pollution, employment stability may be in flux</li><li>Worker attitudes toward turnover, unions, absenteeism</li><li>Globally cultures have different attitudes toward punctuality, legal, and ethical issues</li></ul></div>
+<div class="def"><b class="t">5. Proximity to markets (near customers)</b><ul><li>Very important to services (restaurants, drugstores)</li><li>JIT systems or high transportation costs may make it important to manufacturers (e.g. Cola)</li></ul></div>
+<div class="def"><b class="t">6. Proximity to suppliers</b><p>Perishable goods, high transportation costs, bulky products</p></div>
+<div class="def"><b class="t">7. Proximity to competitors (clustering)</b><ul><li>Often driven by resources such as natural, information, capital, talent</li><li>Found in both manufacturing and service industries</li></ul></div>
+</div>
+<div class="tip">7 factors = "<b>L</b>azy <b>E</b>ngineers <b>C</b>an't <b>P</b>lan <b>M</b>any <b>S</b>mart <b>C</b>ities": Labor productivity, Exchange rates, Costs, Political risk, Markets, Suppliers, Competitors.</div>
+
+<div class="grid">
+<div class="list"><h4>Ranking corruption (2017 CPI, out of 100)</h4>
+<p>Least corrupt: <b>1 New Zealand 89</b>, 2 Denmark 88, 3 Finland, Norway, Switzerland 85, 6 Singapore, Sweden 84, 8 Canada, UK 82, 12 Germany 81, 16 USA 75, 20 Japan 73, 51 South Korea 54, 77 China 41, 135 Mexico, Russia 29. Most corrupt: <b>180 Somalia 9</b>.</p></div>
+<div class="list"><h4>Clustering of companies (Table 8.3)</h4>
+<div class="scroll"><table><thead><tr><th>Industry</th><th>Locations</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Petrochemical</td><td>Gulf region</td><td>Natural resource of land</td></tr>
+<tr><td>Software firms</td><td>Silicon Valley, Boston, Bangalore</td><td>Talent resources of bright graduates in scientific/technical areas, venture capitalists nearby</td></tr>
+<tr><td>Clean energy</td><td>Colorado</td><td>Critical mass of talent and information, with 1,000 companies</td></tr>
+</tbody></table></div></div>
+</div>
+
+<h3>Methods of evaluating location</h3>
+<div class="grid">
+<div class="list"><h4><span class="n">6</span>Factor-rating method</h4>
+<p>Popular because a wide variety of factors can be included in the analysis.</p><ol>
+<li>Develop a list of relevant factors called key success factors</li><li>Assign a weight to each factor</li><li>Develop a scale for each factor</li><li>Score each location for each factor</li><li>Multiply score by weights for each factor and total the score for each location</li><li>Make a recommendation based on the highest point score</li></ol></div>
+<div class="list"><h4><span class="n">3</span>Locational cost-volume analysis</h4>
+<p>An economic comparison of location alternatives.</p><ol>
+<li>Determine fixed and variable costs for each location</li><li>Plot the costs for each location</li><li>Select location with lowest total cost for expected production volume</li></ol></div>
+<div class="list"><h4>Center-of-gravity method</h4>
+<p>Finds location of distribution center that minimizes distribution costs. Considers: Location of markets · Volume of goods shipped to those markets · Shipping cost (or distance)</p>
+<ul><li>Place existing locations on a coordinate grid (grid origin and scale are arbitrary; maintain relative distances)</li><li>Calculate x and y coordinates for 'center of gravity'</li><li>Assumes cost is directly proportional to distance and volume shipped</li></ul></div>
+<div class="list"><h4>Transportation model</h4><ul><li>Finds amount to be shipped from several points of supply to several points of demand</li><li>Solution will minimize total production and shipping costs</li><li>A special class of linear programming problems</li></ul><p class="ex">Worldwide distribution of Volkswagens and parts (Figure 8.4).</p></div>
+</div>
+
+<h3>Service location strategy</h3>
+<div class="grid">
+<div class="list"><h4><span class="n">8</span>Major determinants of volume and revenue</h4><ol>
+<li>Purchasing power of customer-drawing area</li><li>Service and image compatibility with demographics of the customer-drawing area</li><li>Competition in the area</li><li>Quality of the competition</li><li>Uniqueness of the firm's and competitors' locations</li><li>Physical qualities of facilities and neighboring businesses</li><li>Operating policies of the firm</li><li>Quality of management</li></ol></div>
+<div class="list"><h4>How hotel chains select sites (La Quinta)</h4>
+<p>Location is a strategically important decision in the hospitality industry. La Quinta started with <b>35 independent variables</b> and worked to refine a regression model to predict profitability. The final model had only <b>four variables</b>:</p>
+<ul><li>Price of the inn</li><li>Median income levels</li><li>State population per inn</li><li>Location of nearby colleges</li></ul>
+<p><b>R² = .51</b>: 51% of the profitability is predicted by just these four variables!</p></div>
+</div>
+<div class="warn"><b>Service vs industrial (LO 8.6):</b> services focus on <b>revenue</b> (being near customers, competition, purchasing power), while industrial/manufacturing location focuses on <b>cost</b> (fixed and variable costs, transportation, suppliers).</div>
+</div></section>
+
+<!-- ================= CHAPTER 9 ================= -->
+<section class="band" id="ch9"><div class="wrap">
+<div class="chap">Chapter 9</div>
+<h2>Layout strategies</h2>
+<p class="big">The big idea: how to <b>arrange</b> things inside the facility. There are 7 layout types, and the main math is assembly-line balancing.</p>
+
+<div class="list"><h4>Learning objectives (on these slides)</h4><ol>
+<li>9.5 Explain how to achieve a good process-oriented facility layout</li><li>9.6 Define work cell and the requirements of a work cell</li><li>9.7 Define product-oriented layout</li><li>9.8 Explain how to balance production flow in a repetitive or product-oriented facility</li></ol></div>
+
+<div class="grid" style="margin-top:14px">
+<div class="def"><b class="t">Objective of layout strategy</b><div class="q">The objective of layout strategy is to develop an effective and efficient layout that will meet the firm's competitive requirements</div></div>
+<div class="list"><h4><span class="n">5</span>Layout design considerations</h4><ul><li>Higher utilization of space, equipment, and people</li><li>Improved flow of information, materials, and people</li><li>Improved employee morale and safer working conditions</li><li>Improved customer/client interaction</li><li>Flexibility</li></ul></div>
+</div>
+
+<h3><span class="n">7</span>Types of layout</h3>
+<div class="tip">"<b>O</b>ld <b>R</b>ich <b>W</b>omen <b>F</b>ly <b>P</b>rivate <b>W</b>hite <b>P</b>lanes": Office, Retail, Warehouse, Fixed-position, Process-oriented, Work-cell, Product-oriented.</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Layout</th><th>Slide words</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><b>Office</b></td><td>Positions workers, their equipment, and spaces/offices to provide for movement of information</td><td>Bank head office</td></tr>
+<tr><td><b>Retail</b></td><td>Allocates display space and responds to customer behavior</td><td>Supermarket</td></tr>
+<tr><td><b>Warehouse</b></td><td>Addresses trade-offs between space and material handling</td><td>Amazon fulfilment centre</td></tr>
+<tr><td><b>Fixed-position</b></td><td>Addresses the layout requirements of large, bulky projects such as ships and buildings</td><td>Building a ship or a building</td></tr>
+<tr><td><b>Process-oriented</b></td><td>Deals with low-volume, high-variety production (also called job shop or intermittent production)</td><td>Hospital (each patient takes a different path), airport</td></tr>
+<tr><td><b>Work-cell</b></td><td>Arranges machinery and equipment to focus on production of a single product or group of related products</td><td>Electronics factory: a power-bank cell (cut, solder, assemble, test, charge, pack) by a cross-trained team</td></tr>
+<tr><td><b>Product-oriented</b></td><td>Seeks the best personnel and machine utilizations in repetitive or continuous production</td><td>Bottling soft drinks (rinse, fill, cap, label, pack: same sequence for every bottle)</td></tr>
+</tbody></table></div>
+<div class="tip">Layouts match ch 7 processes: <b>process-oriented layout ↔ process focus</b>, <b>work cell ↔ repetitive</b>, <b>product-oriented layout ↔ product focus</b>.</div>
+
+<h3>Retail layout</h3>
+<div class="grid">
+<div class="def"><b class="t">Retail layout objective</b><div class="q">Objective is to maximize profitability per square foot of floor space</div><p>Sales and profitability vary directly with customer exposure.</p>
+<div class="q">Category Management – analysis of profitability of merchandising plans for hundreds of categories.</div>
+<div class="q">Slotting – manufacturers pay slotting fees to retailers to get the retailers to display (slot) their product.</div></div>
+<div class="list"><h4><span class="n">5</span>Helpful ideas for supermarket layout</h4><ol>
+<li>Locate high-draw items around the periphery of the store (dairy, bakery bread)</li>
+<li>Use prominent locations for high-impulse and high-margin items</li>
+<li>Distribute power items to both sides of an aisle and disperse them to increase viewing of other items (eggs, milk, margarine spread through the store)</li>
+<li>Use end-aisle locations because they have very high exposure</li>
+<li>Convey mission of store through careful positioning of lead-off department (deli, bakery)</li></ol></div>
+<div class="list"><h4>Slotting</h4><p><b>Contributing factors (4):</b> Limited shelf space · An increasing number of new products · Better information about sales through POS data collection · Closer control of inventory</p><p><b>Ethical issues (2):</b> Stifle new products · Limit expansion</p></div>
+<div class="list"><h4><span class="n">3</span>Servicescapes</h4><ul>
+<li><b>Ambient conditions</b> – background characteristics such as lighting, sound, smell, and temperature</li>
+<li><b>Spatial layout and functionality</b> – which involve customer circulation path planning, aisle characteristics, and product grouping</li>
+<li><b>Signs, symbols, and artifacts</b> – characteristics of building design that carry social significance</li></ul></div>
+</div>
+
+<h3>Warehouse and storage layouts</h3>
+<div class="grid">
+<div class="def"><b class="t">Warehouse layout objective</b><div class="q">Objective is to find the optimum trade-offs between handling costs and costs associated with warehouse space</div>
+<p>Maximize the total "cube" of the warehouse – utilize its full volume while maintaining low material handling costs (use the height, not only the floor; cut travel distance and unnecessary movement).</p>
+<ul><li>Warehouse density tends to vary inversely with the number of different items stored (more different SKUs = less dense)</li><li>Automated Storage and Retrieval Systems (ASRSs) can significantly improve warehouse productivity (Amazon)</li><li>Dock location is a key design element (the loading and unloading area; it reduces movement)</li></ul></div>
+<div class="def"><b class="t">Cross-docking</b><div class="q">Materials are moved directly from receiving to shipping and are not placed in storage in the warehouse</div><p>Requires tight scheduling and accurate shipments; bar code or RFID identification is used for advanced shipment notification as materials are unloaded.</p></div>
+<div class="def"><b class="t">Random stocking</b><p>Typically requires automatic identification systems (AISs) and effective information systems. Allows more efficient use of space (no need to reserve space for each specific item).</p>
+<p><b>Key tasks (5):</b> Maintain list of "open" locations · Maintain accurate records · Sequence items to minimize travel, "pick" time · Combine picking orders · Assign classes of items to particular areas</p></div>
+<div class="def"><b class="t">Customizing</b><div class="q">Value-added activities performed at the warehouse</div><p>Enables low cost and rapid response strategies (4): Assembly of components · Loading software · Repairs · Customized labeling and packaging</p></div>
+</div>
+
+<h3>Fixed-position and process-oriented layouts</h3>
+<div class="grid">
+<div class="list"><h4>Fixed-position layout</h4><ul><li>Product remains in one place</li><li>Workers and equipment come to site</li></ul><p><b>Complicating factors (3):</b> Limited space at site · Different materials required at different stages of the project · Volume of materials needed is dynamic</p></div>
+<div class="list"><h4>Process-oriented layout</h4><ul><li>Like machines and equipment are grouped together</li><li>Flexible and capable of handling a wide variety of products or services</li><li>Scheduling can be difficult and setup, material handling, and labor costs can be high</li></ul></div>
+<div class="list"><h4><span class="n">6</span>Process layout steps</h4><ol>
+<li>Construct a "from-to matrix" – a table showing the frequency or volume of movement between departments</li><li>Determine the space requirements</li><li>Develop an initial schematic diagram</li><li>Determine the cost of this layout</li><li>Try to improve the layout</li><li>Prepare a detailed plan</li></ol>
+<p class="ex">Arrange six departments in a factory to minimize the material handling costs. Each department is 20 x 20 feet and the building is 60 feet long and 40 feet wide.</p></div>
+<div class="list"><h4>Computer software</h4><p>Graphical approach only works for small problems. Computer programs are available to solve bigger problems: Flowcharts · Multi-story capability · Storage and container placement · Material volumes · Time and cost analysis.</p>
+<p><b>Proplanner flow path calculator:</b> Generate material flow diagrams · Calculate material handling distances, times, costs · Color-coded flow lines · Helps identify excessive material handling.</p>
+<p><b>Three-dimensional visualization software</b> allows managers to view possible layouts and assess process, material handling, efficiency, and safety issues.</p></div>
+</div>
+<div class="warn">Process layout cost (from the textbook, if he gives a from-to matrix): <b>Cost = Σ Σ (number of loads between i and j) × (distance between i and j) × (cost per load per distance)</b>. Put the departments with the most loads between them next to each other.</div>
+
+<h3>Work cells</h3>
+<div class="grid">
+<div class="list"><h4>Focused facilities</h4><ul><li>A family of similar products with reasonably stable demand</li><li>Match facilities to customer requirements and demand</li><li>Reduces waste and capacity requirements</li></ul></div>
+<div class="def"><b class="t">Work cells</b><div class="q">Reorganizes people and machines into groups to focus on single products or product groups</div>
+<ul><li>Group technology identifies products that have similar characteristics for particular cells</li><li>Volume must justify cells</li><li>Cells can be reconfigured as designs or volume changes</li></ul><p class="ex">Canon factory in Japan: printers and cameras made in cells instead of spread across departments.</p></div>
+<div class="list"><h4><span class="n">4</span>Requirements of work cells</h4><ol><li>Identification of families of products</li><li>A high level of training, flexibility and empowerment of employees</li><li>Self-contained, with its own equipment and resources</li><li>Testing (poka-yoke) at each station in the cell</li></ol></div>
+<div class="list"><h4><span class="n">7</span>Advantages of work cells</h4><ol>
+<li>Reduced work-in-process inventory (one-piece flow from machine to machine)</li>
+<li>Less floor space required (less space needed between machines)</li>
+<li>Reduced raw material and finished goods inventories (less work in process)</li>
+<li>Reduced direct labor cost (better communication, scheduling and material flow)</li>
+<li>Heightened sense of employee participation (staff accept responsibility for quality of their cell)</li>
+<li>Increased equipment and machinery utilization (better scheduling and faster material flow)</li>
+<li>Reduced investment in machinery and equipment (better use of existing machines and tools)</li></ol></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Term</th><th>Slide words</th><th>Simple</th></tr></thead>
+<tbody>
+<tr><td><b>Focused work center</b></td><td>Cells may be organized as focused work centers · Moves production from a general-purpose, process-oriented facility to a large work cell</td><td>A plant <b>within</b> a plant</td></tr>
+<tr><td><b>Focused factory</b></td><td>A focused work cell in a separate facility · May be focused by product line, layout, quality, new product introduction, flexibility, or other requirements</td><td>A <b>separate</b> factory</td></tr>
+</tbody></table></div>
+
+<h3>Product-oriented layouts</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Fabrication line</th><th>Assembly line</th></tr></thead>
+<tbody>
+<tr><td>What it does</td><td>Builds components on a series of machines (e.g. tires)</td><td>Puts fabricated parts together at a series of workstations</td></tr>
+<tr><td>Paced by</td><td>Machine-paced</td><td>Paced by work tasks</td></tr>
+<tr><td>How to balance</td><td>Require mechanical or engineering changes to balance</td><td>Balanced by moving tasks</td></tr>
+</tbody></table></div>
+<p><b>Both types of lines must be balanced so that the time to perform the work at each station is the same.</b></p>
+<div class="grid">
+<div class="list"><h4><span class="n">5</span>Advantages</h4><ul><li>Low variable cost per unit</li><li>Low material handling costs</li><li>Reduced work-in-process inventories</li><li>Easier training and supervision</li><li>Rapid throughput</li></ul></div>
+<div class="list"><h4><span class="n">3</span>Disadvantages</h4><ul><li>High volume is required</li><li>Work stoppage at any point ties up the whole operation</li><li>Lack of flexibility in product or production rates</li></ul></div>
+</div>
+
+<h3>Assembly-line balancing</h3>
+<div class="def"><div class="q">Objective is to minimize the imbalance between machines or personnel while meeting required output</div>
+<p>Starts with the <b>precedence relationships</b> (which task must come before which), then:</p>
+<ol><li>Determine cycle time = production time available ÷ units required</li><li>Calculate theoretical minimum number of workstations = total task time ÷ cycle time</li><li>Balance the line by assigning specific tasks to workstations</li></ol>
+<p><b>Cycle time = the maximum time allowed for each workstation.</b> Full worked example in the Formulas section.</p></div>
+</div></section>
+
+<!-- ================= CHAPTER 11 ================= -->
+<section class="band alt" id="ch11"><div class="wrap">
+<div class="chap">Chapter 11</div>
+<h2>Supply chain management</h2>
+<p class="big">The big idea: managing everything from <b>raw materials to a satisfied customer</b>, including who you buy from, how goods move, and the bullwhip effect.</p>
+
+<div class="list"><h4>Learning objectives</h4><ol>
+<li>11.1 Explain the strategic importance of the supply chain</li><li>11.2 Identify six sourcing strategies</li><li>11.3 Explain issues and opportunities in the supply chain</li><li>11.4 Describe the steps in supplier selection</li><li>11.5 Explain major issues in logistics management</li><li>11.6 Compute percentage of assets committed to inventory and inventory turnover</li></ol></div>
+
+<p class="meta" style="margin-top:14px">Opening case: <b>Red Lobster</b>, the world's largest seafood restaurant company. It serves 140 million meals annually from over 700 restaurants and sources food from five continents and thousands of suppliers. "A winning operations strategy requires a winning supply chain." Its supply chain uses supplier qualification, product tracking, independent audits and just-in-time delivery, and it is committed to seafood sustainability.</p>
+
+<div class="grid" style="margin-top:14px">
+<div class="def"><b class="t">Objective of supply chain management</b><div class="q">The objective of supply chain management is to structure the supply chain to maximize its competitive advantage and benefits to the ultimate consumer</div></div>
+<div class="def"><b class="t">Supply chain management (strategic importance)</b><div class="q">The coordination of all supply chain activities, starting with raw materials and ending with a satisfied customer</div>
+<p>Includes suppliers, manufacturers and/or service providers, distributors, wholesalers, retailers, and final customers.</p></div>
+<div class="list"><h4>Why it is strategic</h4><ul><li>Large portion of sales dollars spent on purchases</li><li>Supplier relationships increasingly integrated and long term</li><li>Improve innovation, speed design, reduce costs</li><li>Managing supplier relationships has added emphasis</li></ul></div>
+</div>
+<h4>A supply chain for coffee (Figure 11.1)</h4>
+<div class="flow"><span>Coffee farm</span><i>→</i><span>Purchasing point</span><i>→</i><span>Dry mill</span><i>→</i><span>Shipping</span><i>→</i><span>Roasting</span></div>
+
+<h3>Sourcing issues</h3>
+<div class="grid">
+<div class="def"><b class="t">Make-or-buy decisions</b><div class="q">Choosing between obtaining products and services externally as opposed to producing them internally</div></div>
+<div class="def"><b class="t">Outsourcing</b><div class="q">Transfer traditional internal activities and resources to outside vendors</div><p>Efficiency in specialization · Focus on core competencies</p></div>
+</div>
+
+<h3><span class="n">6</span>Six sourcing strategies</h3>
+<div class="tip">"<b>M</b>y <b>F</b>riend <b>V</b>ery <b>J</b>oyfully <b>K</b>icked <b>V</b>olleyballs": Many suppliers, Few suppliers, Vertical integration, Joint ventures, Keiretsu networks, Virtual companies.</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Strategy</th><th>Slide words</th></tr></thead>
+<tbody>
+<tr><td><b>Many suppliers</b></td><td>Commonly used for commodity products · Purchasing is typically based on price · Suppliers compete with one another · Supplier is responsible for technology, expertise, forecasting, cost, quality, and delivery</td></tr>
+<tr><td><b>Few suppliers</b></td><td>Buyer forms long term relationships with fewer suppliers · Create value through economies of scale and learning curve improvements · Suppliers more willing to participate in JIT programs and contribute design and technological expertise · Cost of changing suppliers is huge · Trade secrets and other alliances may be at risk</td></tr>
+<tr><td><b>Vertical integration</b></td><td>Developing the ability to produce goods or services previously purchased · Integration may be <b>forward, towards the customer</b>, or <b>backward, towards suppliers</b> · Can improve cost, quality, delivery, and inventory but requires capital, managerial skills, and demand · Risky in industries with rapid technological change</td></tr>
+<tr><td><b>Joint ventures</b></td><td>Formal collaboration: Enhance skills · Secure supply · Reduce costs · The challenge is to cooperate without diluting brand or conceding competitive advantage</td></tr>
+<tr><td><b>Keiretsu networks</b></td><td>A middle ground between few suppliers and vertical integration · Supplier becomes part of the company coalition · Often provide financial support for suppliers through ownership or loans · Members expect long-term relationships and provide technical expertise and stable deliveries · May extend through several levels of the supply chain</td></tr>
+<tr><td><b>Virtual companies</b></td><td>Rely on a variety of supplier relationships to provide services on demand · Fluid organizational boundaries that allow the creation of unique enterprises to meet changing market demands · Relationships may be short- or long-term · Exceptionally lean performance, low capital investment, flexibility, and speed</td></tr>
+</tbody></table></div>
+<div class="tip">Keiretsu sits <b>between</b> "few suppliers" and "vertical integration": the supplier isn't owned outright, but becomes part of the coalition (with ownership or loans). Japanese word, think Toyota.</div>
+
+<h3>Managing the integrated supply chain</h3>
+<div class="grid">
+<div class="list"><h4>Security and JIT</h4><ul><li>Shipments get misrouted, stolen, damaged, or excessively delayed</li><li>Technological innovations are improving security and inventory management: location, motion sensors, broken seals, temperature, radioactivity</li><li>Tracking can help expedite shipments</li></ul></div>
+<div class="list"><h4><span class="n">3</span>Issues</h4><ul><li>Local optimization can magnify fluctuations</li><li>Incentives push merchandise into the supply chain for sales that have not occurred</li><li>Large lots reduce shipping and production costs but increase inventory holding and do not reflect actual sales</li></ul></div>
+<div class="def"><b class="t">Bullwhip effect</b><div class="q">Bullwhip effect occurs when orders are relayed through the supply chain with fluctuations increasing at each step</div><p class="easy">A small change in customer demand becomes a bigger and bigger swing as it moves back to the retailer, then the wholesaler, the manufacturer and the supplier, like cracking a whip.</p></div>
+</div>
+<div class="list" style="margin-top:14px"><h4>Opportunities (how to fix the issues)</h4>
+<div class="grid">
+<ul><li>Accurate "pull" data, shared information</li><li>Lot size reduction, shipping, discounts, reduced ordering costs</li><li>Single stage control of replenishment: single supply chain member responsible for ordering</li><li>Vendor managed inventory (VMI)</li><li>Collaborative planning, forecasting, and replenishment (CPFR) throughout the supply chain</li></ul>
+<ul><li>Blanket orders against which actual orders are released</li><li>Standardization</li><li><b>Postponement</b> withholds modification as long as possible</li><li>Electronic ordering and funds transfer speed transactions and reduce paperwork</li><li><b>Drop shipping</b> and special packaging bypasses the seller and reduces costs</li><li><b>Blockchain</b> aids tracking and verification</li></ul>
+</div></div>
+
+<h3>Building the supply base (supplier selection, LO 11.4)</h3>
+<div class="flow"><span>1. Supplier evaluation</span><i>→</i><span>2. Supplier development</span><i>→</i><span>3. Negotiation</span><i>→</i><span>4. Contracting</span><i>→</i><span>Centralized purchasing</span></div>
+<div class="grid">
+<div class="list"><h4>Supplier evaluation</h4><ul><li>Finding potential suppliers</li><li>Determine likelihood of their becoming good suppliers</li><li>Supplier certification: Qualification · Education · Certification</li></ul></div>
+<div class="list"><h4>Supplier development: integrate the supplier into the system</h4><ul><li>Quality requirements</li><li>Product specifications</li><li>Schedules and delivery</li><li>Procurement policies</li><li>Training</li><li>Engineering and production help</li><li>Information transfer procedures</li></ul></div>
+<div class="list"><h4>Negotiation</h4><p>A significant element in purchasing; highly valued skills.</p><ul>
+<li><b>Cost-based price model</b>: supplier opens books</li>
+<li><b>Market-based price model</b>: based on published, auction, or indexed prices</li>
+<li><b>Competitive bidding</b>: common policy for many purchases; does not generally foster long-term relationships</li></ul></div>
+<div class="list"><h4>Contracting and centralized purchasing</h4><p><b>Contracting:</b> Share risks, benefits, create incentives</p>
+<p><b>Centralized purchasing (7):</b> Leverage volume · Develop specialized staff · Develop supplier relationships · Maintain professional control · Devote resources to selection and negotiation · Reduce duplication of tasks · Promote standardization</p></div>
+</div>
+
+<h3>Logistics management</h3>
+<div class="def"><b class="t">Logistics management</b><div class="q">Objective is to obtain efficient operations through the integration of all material acquisition, movement, and storage activities</div>
+<p>Is a frequent candidate for outsourcing. Allows competitive advantage to be gained through reduced costs and improved customer service.</p></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Shipping system</th><th>Slide words</th></tr></thead>
+<tbody>
+<tr><td><b>Trucking</b></td><td>Moves the vast majority of manufactured goods · Chief advantage is flexibility</td></tr>
+<tr><td><b>Railroads</b></td><td>Capable of carrying large loads · Containers and piggybacking have helped improve flexibility</td></tr>
+<tr><td><b>Airfreight</b></td><td>Fast and flexible for light loads · May be expensive</td></tr>
+<tr><td><b>Waterways</b></td><td>Typically used for bulky, low-value cargo · Used when shipping cost is more important than speed</td></tr>
+<tr><td><b>Pipelines</b></td><td>Used for transporting oil, gas, and other chemical products</td></tr>
+<tr><td><b>Multimodal</b></td><td>Combines shipping methods · Common, especially in international shipments · Aided by standardized containers</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="def"><b class="t">Third-party logistics (3PL)</b><div class="q">Outsourcing logistics can reduce inventory, costs, and improve delivery reliability and speed</div><p>Coordinate supplier inventory with delivery services. May provide warehousing, assembly, testing, shipping, customs.</p></div>
+<div class="list"><h4>Distribution management</h4><ul><li>The outbound flow of products: rapid response, product choice, service</li><li>Increasing the number of facilities generally improves response time and customer satisfaction</li><li>Total costs are important: inventory costs, transportation costs, facility costs = total logistics costs</li><li>Facilities, packaging, and logistics</li><li>Selection and development of dealers or retailers</li><li>Downstream management is as important as upstream management</li></ul></div>
+</div>
+
+<h3>Ethics and sustainability</h3>
+<div class="grid">
+<div class="list"><h4>Institute for Supply Management principles and standards</h4>
+<p><b>Promote and uphold:</b> responsibilities to one's employer; positive supplier and customer relationships; sustainability and social responsibility; protection of confidential and proprietary information; applicable laws, regulations, and trade agreements; and development of professional competence.</p>
+<p><b>Avoid:</b> perceived impropriety; conflicts of interest; behaviors that negatively influence supply chain decisions; and improper reciprocal agreements.</p></div>
+<div class="def"><b class="t">Return or reverse logistics</b><div class="q">Sending returned products back up the supply chain for resale, repair, reuse, remanufacture, recycling, or disposal</div>
+<b class="t" style="margin-top:12px">Closed-loop supply chain</b><div class="q">Proactive design of a supply chain that tries to optimize all forward and reverse flows</div><p>Prepares for returns prior to product introduction.</p></div>
+</div>
+
+<h3>The SCOR model</h3>
+<p>Processes, metrics, and best practices (Figure 11.4). Supplier processes on the left, customer processes on the right:</p>
+<div class="flow"><span><b>Plan</b>: demand/supply planning and management</span></div>
+<div class="flow"><span><b>Source</b>: identify, select, manage, and assess sources</span><i>→</i><span><b>Make</b>: manage production execution, testing, and packaging</span><i>→</i><span><b>Deliver</b>: invoice, warehouse, transport, and install</span></div>
+<div class="flow"><span><b>Return</b>: raw material and finished goods</span><span><b>Enable</b>: supports (prepares, maintains, manages) information for value-added activities</span></div>
+<div class="tip">SCOR = "<b>P</b>lease <b>S</b>end <b>M</b>e <b>D</b>elicious <b>R</b>ice": Plan, Source, Make, Deliver, Return (+ Enable).</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Performance attribute</th><th>Sample metric</th><th>Calculation</th></tr></thead>
+<tbody>
+<tr><td>Supply chain reliability</td><td>Perfect order fulfillment</td><td>(Total perfect orders) / (Total number of orders)</td></tr>
+<tr><td>Supply chain responsiveness</td><td>Average order fulfillment cycle time</td><td>(Sum of actual cycle times for all orders delivered) / (Total number of orders delivered)</td></tr>
+<tr><td>Supply chain agility</td><td>Upside supply chain flexibility</td><td>Time required to achieve an unplanned 20% increase in delivered quantities</td></tr>
+<tr><td>Supply chain costs</td><td>Supply chain management costs</td><td>Cost to plan + Cost to source + Cost to deliver + Cost to return</td></tr>
+<tr><td>Supply chain asset management</td><td>Cash-to-cash cycle time</td><td>Inventory days of supply + Days of receivables outstanding – Days of payables outstanding</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- ================= FORMULAS ================= -->
+<section class="band" id="formulas"><div class="wrap">
+<h2>Formulas with worked examples</h2>
+<p class="big">Examples marked <b>(slide)</b> use the numbers on his slides. Examples marked <b>(practice)</b> use my own numbers, made up to practise with. The formulas marked "learning objective" are in the chapter objectives but not worked on the slides, so they come from the textbook.</p>
+
+<div class="grid">
+<div class="def"><b class="t">Ch 8 · Factor rating (slide)</b>
+<div class="scroll"><table><thead><tr><th>Key success factor</th><th>Weight</th><th>France</th><th>Denmark</th></tr></thead><tbody>
+<tr><td>Labor availability and attitude</td><td>.25</td><td>70 → 17.5</td><td>60 → 15.0</td></tr>
+<tr><td>People-to-car ratio</td><td>.05</td><td>50 → 2.5</td><td>60 → 3.0</td></tr>
+<tr><td>Per capita income</td><td>.10</td><td>85 → 8.5</td><td>80 → 8.0</td></tr>
+<tr><td>Tax structure</td><td>.39</td><td>75 → 29.3</td><td>70 → 27.3</td></tr>
+<tr><td>Education and health</td><td>.21</td><td>60 → 12.6</td><td>70 → 14.7</td></tr>
+<tr><td><b>Total</b></td><td>1.00</td><td class="ans">70.4</td><td>68.0</td></tr></tbody></table></div>
+<p>Weighted score = weight × score. Add them up and <b>choose the highest: France</b>. Weights must add to 1.00.</p></div>
+
+<div class="def"><b class="t">Ch 8 · Center of gravity (slide)</b>
+<div class="math"><span class="f">x = Σ(xᵢ × Qᵢ) ÷ ΣQᵢ &nbsp;&nbsp; y = Σ(yᵢ × Qᵢ) ÷ ΣQᵢ</span><br>Q = volume shipped to each location</div>
+<div class="scroll"><table><thead><tr><th>Store</th><th>(x, y)</th><th>Volume</th></tr></thead><tbody>
+<tr><td>1</td><td>(30, 120)</td><td>2000</td></tr><tr><td>2</td><td>(90, 110)</td><td>1000</td></tr><tr><td>3</td><td>(130, 130)</td><td>1000</td></tr><tr><td>4</td><td>(60, 40)</td><td>2000</td></tr></tbody></table></div>
+<div class="math">x = (30·2000 + 90·1000 + 130·1000 + 60·2000) ÷ 6000 = 400,000 ÷ 6000 = <span class="ans">66.7</span><br>y = (120·2000 + 110·1000 + 130·1000 + 40·2000) ÷ 6000 = 560,000 ÷ 6000 = <span class="ans">93.3</span></div></div>
+
+<div class="def"><b class="t">Ch 8 · Locational cost-volume (practice)</b>
+<div class="math"><span class="f">Total cost = Fixed cost + (Variable cost × Volume)</span><br><span class="f">Crossover volume = (FC₂ − FC₁) ÷ (VC₁ − VC₂)</span></div>
+<p>City A: FC $30,000, VC $75 per unit. City B: FC $60,000, VC $45. Expected volume 2,000 units.</p>
+<div class="math">A = 30,000 + 75(2000) = $180,000<br>B = 60,000 + 45(2000) = <span class="ans">$150,000 → choose B</span><br>Crossover: (60,000 − 30,000) ÷ (75 − 45) = <span class="ans">1,000 units</span><br>Below 1,000 units A is cheaper; above 1,000, B is cheaper.</div>
+<p class="easy">The location with low fixed cost wins at low volume; the one with low variable cost wins at high volume.</p></div>
+
+<div class="def"><b class="t">Ch 7 · Crossover point between processes (learning objective 7.2, practice)</b>
+<p>Same formula. Process 1 (general machines): FC $200,000, VC $10. Process 2 (special machines): FC $300,000, VC $5.</p>
+<div class="math">x = (300,000 − 200,000) ÷ (10 − 5) = <span class="ans">20,000 units</span><br>Expected volume &lt; 20,000 → Process 1 (process focus). &gt; 20,000 → Process 2 (product focus).</div></div>
+
+<div class="def"><b class="t">Ch 8 · Labor productivity (learning objective 8.2, practice)</b>
+<div class="math"><span class="f">Labor cost per unit = Labor cost per day ÷ Productivity (units per day)</span></div>
+<p>Country X: $70/day, 60 units/day → $1.17 per unit. Country Y: $25/day, 20 units/day → $1.25 per unit.</p>
+<p class="ans">Country X is cheaper per unit even though its wage is higher.</p></div>
+
+<div class="def"><b class="t">Ch 11 · Inventory (learning objective 11.6, practice)</b>
+<div class="math"><span class="f">% of assets in inventory = Total inventory investment ÷ Total assets × 100</span><br><span class="f">Inventory turnover = Cost of goods sold ÷ Inventory investment</span><br><span class="f">Weeks of supply = Inventory investment ÷ (Annual cost of goods sold ÷ 52)</span></div>
+<p>Inventory $10M, total assets $50M, COGS $60M.</p>
+<div class="math">% in inventory = 10 ÷ 50 = <span class="ans">20%</span><br>Turnover = 60 ÷ 10 = <span class="ans">6 times a year</span><br>Weeks of supply = 10 ÷ (60 ÷ 52) = <span class="ans">8.7 weeks</span></div>
+<p class="easy">Higher turnover = inventory moves faster = better.</p></div>
+</div>
+
+<div class="def" style="margin-top:14px"><b class="t">Ch 9 · Assembly-line balancing (practice, full example)</b>
+<div class="math"><span class="f">Cycle time = Production time available per day ÷ Units required per day</span><br><span class="f">Minimum number of workstations = Σ task times ÷ Cycle time</span> (always round <b>up</b>)<br><span class="f">Efficiency = Σ task times ÷ (Actual number of workstations × Largest assigned cycle time)</span> (textbook)<br><span class="f">Idle time = (Actual workstations × Cycle time) − Σ task times</span></div>
+<p>We work 480 minutes a day and need 40 units a day. Tasks:</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Time (min)</th><th>Must follow</th></tr></thead><tbody>
+<tr><td>A</td><td>10</td><td>–</td></tr><tr><td>B</td><td>11</td><td>A</td></tr><tr><td>C</td><td>5</td><td>B</td></tr><tr><td>D</td><td>4</td><td>B</td></tr><tr><td>E</td><td>12</td><td>A</td></tr><tr><td>F</td><td>3</td><td>C, D</td></tr><tr><td>G</td><td>7</td><td>F</td></tr><tr><td>H</td><td>11</td><td>E</td></tr><tr><td>I</td><td>3</td><td>G, H</td></tr><tr><td><b>Total</b></td><td><b>66</b></td><td></td></tr></tbody></table></div>
+<div class="math">Cycle time = 480 ÷ 40 = <span class="ans">12 minutes</span> (no station can have more than 12 min of work)<br>Minimum stations = 66 ÷ 12 = 5.5 → <span class="ans">6 stations</span></div>
+<p><b>Assign tasks</b> in precedence order, never going over 12 minutes per station:</p>
+<div class="flow"><span>S1: A (10)</span><span>S2: B (11)</span><span>S3: E (12)</span><span>S4: C + D + F (12)</span><span>S5: H (11)</span><span>S6: G + I (10)</span></div>
+<div class="math">Efficiency = 66 ÷ (6 × 12) = 66 ÷ 72 = <span class="ans">91.7%</span> · Idle time = 72 − 66 = 6 min</div>
+<div class="tip">Cycle time: <b>time ÷ units</b>. Stations: <b>total task time ÷ cycle time</b>, then round UP. Keep the units consistent: convert hours to minutes or seconds first.</div>
+</div>
+</div></section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="band alt" id="cards"><div class="wrap">
+<h2>Flashcards</h2>
+<p class="big">Say the definition out loud in <b>his words</b>, then tap the card to check. Use "Again" for the ones you missed; they come back.</p>
+<div class="ctl">
+<label for="fch" class="meta" style="align-self:center">Chapter</label>
+<select id="fch"><option value="all">All chapters</option><option value="7">Ch 7</option><option value="8">Ch 8</option><option value="9">Ch 9</option><option value="11">Ch 11</option></select>
+<button id="fshuf">Shuffle</button>
+</div>
+<div class="card" id="fcard" tabindex="0" role="button" aria-label="Flashcard, press to flip"><div class="k" id="fk"></div><div class="front" id="ff"></div><div class="back" id="fb" hidden></div></div>
+<div class="ctl"><button id="fprev">Previous</button><button class="pk" id="fagain">Again</button><button class="pri" id="fgot">Got it</button></div>
+<p class="meta" id="fstat"></p>
+</div></section>
+
+<!-- ================= QUIZ ================= -->
+<section class="band" id="quiz"><div class="wrap">
+<h2>Practice quiz</h2>
+<p class="big">Exam-style multiple choice. Pick an answer and you'll see right away if it's correct and why.</p>
+<div class="ctl">
+<label for="qch" class="meta" style="align-self:center">Chapter</label>
+<select id="qch"><option value="all">All chapters</option><option value="7">Ch 7</option><option value="8">Ch 8</option><option value="9">Ch 9</option><option value="11">Ch 11</option></select>
+<button id="qnew" class="pri">New round</button>
+</div>
+<p><span class="score" id="qscore">0 / 0</span> <span class="meta" id="qleft"></span></p>
+<div id="qbox"></div>
+</div></section>
+
+<!-- ================= NIGHT BEFORE ================= -->
+<section class="band alt" id="night"><div class="wrap">
+<h2>Night-before checklist</h2>
+<p class="big">Tick each one only if you can do it <b>without looking</b>.</p>
+<ul class="check" id="chk"></ul>
+<footer style="margin-top:30px">Based on the slides for Heizer, Render &amp; Munson, <i>Operations Management</i> 13th ed., chapters 7, 8, 9 and 11, including the examples written on the slides. Memory tricks and practice numbers are my own.</footer>
+</div></section>
+
+<script>
+{
+const C=[
+["7","Process strategy (objective)","The objective is to create a process to produce offerings that meet customer requirements within cost and other managerial constraints"],
+["7","Four basic process strategies","Process focus, Repetitive focus, Product focus, Mass customization"],
+["7","Process focus","Facilities are organized around specific activities or processes; general purpose equipment and skilled personnel; high degree of product flexibility; typically high variable costs and low equipment utilization"],
+["7","Repetitive focus","Facilities often organized as assembly lines; characterized by modules with parts and assemblies made previously; modules may be combined for many output options; less flexibility than process-focused facilities but more efficient"],
+["7","Product focus","Facilities are organized by product; high volume but low variety; long, continuous production runs; typically high fixed cost but low variable cost; generally less skilled labor"],
+["7","Mass customization","The rapid, low-cost production of goods and service to satisfy increasingly unique customer desires. Combines the flexibility of a process focus with the efficiency of a product focus"],
+["7","Mass customization requires (5)","Imaginative product design; flexible process design; tightly controlled inventory management; tight schedules; responsive partners in the supply chain"],
+["7","Focused processes","Focus brings efficiency; focus on depth of product line rather than breadth; focus can be customers, products, service, technology"],
+["7","Selection of equipment factors (6)","Cost, cash flow, market stability, quality, capacity, flexibility"],
+["7","Flexibility","The ability to respond with little penalty in time, cost, or customer value"],
+["7","Flowchart","Shows the movement of materials"],
+["7","Time-function mapping","Shows flows and time frame"],
+["7","Value-stream mapping (VSM)","Where value is added in the entire production process, including the supply chain. Extends from the customer back to the suppliers"],
+["7","Service blueprinting","Focuses on the customer and provider interaction; defines three levels of interaction; each level has different management issues; identifies potential failure points"],
+["7","Poka-yoke","A foolproof device or check that prevents a failure (e.g. bell in driveway, customer approves invoice)"],
+["7","Additive manufacturing","Produces products by adding material, not removing it"],
+["7","Automatic identification systems (AISs) and RFID","Improved data acquisition; reduced data entry errors; increased speed; increased scope of process automation"],
+["7","Process control","Real-time monitoring and control of processes"],
+["7","Vision systems","Particular aid to inspection; consistently accurate; never bored; modest cost; superior to individuals performing the same tasks"],
+["7","Robots","Perform monotonous or dangerous tasks; tasks requiring significant strength or endurance; generally enhanced consistency and accuracy"],
+["7","ASRS","Automated placement and withdrawal of parts and products; reduced errors and labor; useful in inventory and test areas"],
+["7","AGV","Electronically guided and controlled carts; used for movement of products and/or individuals"],
+["7","Flexible manufacturing system (FMS)","Computer controls both the workstation and the material handling equipment; can economically produce low volume but high variety"],
+["7","Computer-integrated manufacturing (CIM)","Extends flexible manufacturing backward to engineering and inventory control and forward into warehousing and shipping; can also include financial and customer service areas"],
+["8","Objective of location strategy","To maximize the benefit of location to the firm"],
+["8","Location options (3)","Expanding existing facilities; maintain existing and add sites; closing existing and relocating"],
+["8","Seven factors affecting location","Labor productivity; exchange rates and currency risk; costs; political risk, values and culture; proximity to markets; proximity to suppliers; proximity to competitors (clustering)"],
+["8","Drivers of globalization (5)","Market economics; better international communication; rapid, reliable transportation; ease of capital flow; differing labor costs"],
+["8","Operational hedging","Shift production as exchange rates change"],
+["8","Tangible costs","Easily measured costs such as utilities, labor, materials, taxes"],
+["8","Intangible costs","Not as easy to quantify and include education, public transportation, community, quality-of-life"],
+["8","Clustering","Proximity to competitors, often driven by resources such as natural, information, capital, talent; found in both manufacturing and service industries"],
+["8","Factor-rating method (6 steps)","Develop list of key success factors; assign a weight to each; develop a scale; score each location; multiply score by weights and total; recommend highest point score"],
+["8","Locational cost-volume analysis (3 steps)","An economic comparison of location alternatives: determine fixed and variable costs; plot the costs; select location with lowest total cost for expected production volume"],
+["8","Center-of-gravity method","Finds location of distribution center that minimizes distribution costs. Considers location of markets, volume of goods shipped, shipping cost (or distance)"],
+["8","Transportation model","Finds amount to be shipped from several points of supply to several points of demand; minimizes total production and shipping costs; a special class of linear programming problems"],
+["8","La Quinta's 4 variables (R² = .51)","Price of the inn; median income levels; state population per inn; location of nearby colleges"],
+["9","Objective of layout strategy","To develop an effective and efficient layout that will meet the firm's competitive requirements"],
+["9","7 types of layout","Office, retail, warehouse, fixed-position, process-oriented, work-cell, product-oriented"],
+["9","Office layout","Positions workers, their equipment, and spaces/offices to provide for movement of information"],
+["9","Retail layout","Allocates display space and responds to customer behavior"],
+["9","Warehouse layout","Addresses trade-offs between space and material handling"],
+["9","Fixed-position layout","Addresses the layout requirements of large, bulky projects such as ships and buildings"],
+["9","Process-oriented layout","Deals with low-volume, high-variety production (also called job shop or intermittent production)"],
+["9","Work-cell layout","Arranges machinery and equipment to focus on production of a single product or group of related products"],
+["9","Product-oriented layout","Seeks the best personnel and machine utilizations in repetitive or continuous production"],
+["9","Retail layout objective","Maximize profitability per square foot of floor space"],
+["9","Category management","Analysis of profitability of merchandising plans for hundreds of categories"],
+["9","Slotting","Manufacturers pay slotting fees to retailers to get the retailers to display (slot) their product"],
+["9","Servicescapes (3)","Ambient conditions; spatial layout and functionality; signs, symbols, and artifacts"],
+["9","Warehouse layout objective","Find the optimum trade-offs between handling costs and costs associated with warehouse space"],
+["9","Cross-docking","Materials are moved directly from receiving to shipping and are not placed in storage in the warehouse"],
+["9","Random stocking","Typically requires AISs and effective information systems; allows more efficient use of space"],
+["9","Customizing","Value-added activities performed at the warehouse"],
+["9","Work cells","Reorganizes people and machines into groups to focus on single products or product groups"],
+["9","Requirements of work cells (4)","Identification of families of products; high level of training, flexibility and empowerment; self-contained with own equipment; testing (poka-yoke) at each station"],
+["9","Focused work center","A plant within a plant: moves production from a general-purpose, process-oriented facility to a large work cell"],
+["9","Focused factory","A focused work cell in a separate facility"],
+["9","Fabrication line","Builds components on a series of machines; machine-paced; requires mechanical or engineering changes to balance"],
+["9","Assembly line","Puts fabricated parts together at a series of workstations; paced by work tasks; balanced by moving tasks"],
+["9","Assembly-line balancing objective","Minimize the imbalance between machines or personnel while meeting required output"],
+["9","Cycle time","Production time available ÷ units required (the maximum time allowed at each workstation)"],
+["11","Objective of supply chain management","Structure the supply chain to maximize its competitive advantage and benefits to the ultimate consumer"],
+["11","Supply chain management","The coordination of all supply chain activities, starting with raw materials and ending with a satisfied customer"],
+["11","Make-or-buy decision","Choosing between obtaining products and services externally as opposed to producing them internally"],
+["11","Outsourcing","Transfer traditional internal activities and resources to outside vendors"],
+["11","Six sourcing strategies","Many suppliers, few suppliers, vertical integration, joint ventures, keiretsu networks, virtual companies"],
+["11","Vertical integration","Developing the ability to produce goods or services previously purchased; forward (towards the customer) or backward (towards suppliers)"],
+["11","Keiretsu networks","A middle ground between few suppliers and vertical integration; supplier becomes part of the company coalition"],
+["11","Virtual companies","Rely on a variety of supplier relationships to provide services on demand"],
+["11","Bullwhip effect","Occurs when orders are relayed through the supply chain with fluctuations increasing at each step"],
+["11","Postponement","Withholds modification as long as possible"],
+["11","Drop shipping","Bypasses the seller and reduces costs"],
+["11","Single stage control of replenishment","Single supply chain member responsible for ordering"],
+["11","Supplier certification (3)","Qualification, education, certification"],
+["11","Cost-based price model","Supplier opens books"],
+["11","Market-based price model","Based on published, auction, or indexed prices"],
+["11","Competitive bidding","Common policy for many purchases; does not generally foster long-term relationships"],
+["11","Logistics management objective","Obtain efficient operations through the integration of all material acquisition, movement, and storage activities"],
+["11","Third-party logistics (3PL)","Outsourcing logistics can reduce inventory, costs, and improve delivery reliability and speed"],
+["11","Reverse logistics","Sending returned products back up the supply chain for resale, repair, reuse, remanufacture, recycling, or disposal"],
+["11","Closed-loop supply chain","Proactive design of a supply chain that tries to optimize all forward and reverse flows"],
+["11","SCOR model processes","Plan, Source, Make, Deliver, Return (and Enable)"]
+];
+const Q=[
+["7","Which process strategy has high variable costs and low equipment utilization?",["Product focus","Process focus","Repetitive focus","Mass customization"],1,"Process focus: general purpose equipment, skilled people, high variable cost, low utilization."],
+["7","An oil refinery is the best example of:",["Process focus","Repetitive focus","Product focus","Mass customization"],2,"Product focus: high volume, low variety, continuous runs, high fixed cost."],
+["7","\"Combines the flexibility of a process focus with the efficiency of a product focus\" describes:",["Repetitive focus","Focused processes","Mass customization","CIM"],2,"Mass customization (e.g. Dell, Nike By You)."],
+["7","Automobile assembly lines that combine pre-made modules for many output options are:",["Process focus","Repetitive focus","Product focus","Fixed-position"],1,"Repetitive focus = assembly lines with modules."],
+["7","In the volume–variety matrix, low volume with changes only in attributes is:",["Product focus","Repetitive","Poor strategy (both fixed and variable costs high)","Mass customization"],2,"Bottom-left box: Poor strategy."],
+["7","Flexibility is the ability to respond with little penalty in:",["Time, cost, or customer value","Quality, capacity, or cash flow","Labor, materials, or energy","Price, place, or promotion"],0,"Exact words: time, cost, or customer value."],
+["7","Which tool \"extends from the customer back to the suppliers\"?",["Flowchart","Time-function mapping","Value-stream mapping","Service blueprinting"],2,"VSM covers the entire process including the supply chain."],
+["7","Which tool shows flows AND time frame?",["Flowchart","Time-function mapping","Service blueprinting","Process control"],1,"Time-function mapping = flows + time."],
+["7","Service blueprinting focuses on:",["Movement of materials","The customer and provider interaction","Value added in the supply chain","Machine utilization"],1,"It also defines three levels of interaction and identifies failure points."],
+["7","In the VSM example, the value-added time was:",["26 days","140 seconds","500 units","11,000 units"],1,"Value-added = 140 seconds vs non-value-added = 26 days."],
+["7","\"Computer controls both the workstation and the material handling equipment\" is:",["CIM","FMS","AGV","ASRS"],1,"Flexible manufacturing system."],
+["7","Which extends flexible manufacturing backward to engineering and forward into warehousing and shipping?",["FMS","CNC","CIM","AIS"],2,"Computer-integrated manufacturing."],
+["7","Vision systems are described as all of these EXCEPT:",["Consistently accurate","Never bored","Very high cost","Superior to individuals performing the same tasks"],2,"Slide says modest cost."],
+["7","Additive manufacturing produces products by:",["Removing material","Adding material, not removing it","Assembling modules","Using robots only"],1,"Adding material, not removing it (3D printing)."],
+["7","Which is NOT one of the important factors in selection of equipment?",["Cash flow","Market stability","Location","Capacity"],2,"The six: cost, cash flow, market stability, quality, capacity, flexibility."],
+["8","The objective of location strategy is to:",["Minimize labor cost","Maximize the benefit of location to the firm","Be close to competitors","Minimize taxes"],1,"Exact slide wording."],
+["8","Shifting production as exchange rates change is called:",["Clustering","Operational hedging","Outsourcing","Offshoring"],1,"Operational hedging."],
+["8","Quality-of-life and education are examples of:",["Tangible costs","Intangible costs","Fixed costs","Variable costs"],1,"Intangible: not easy to quantify."],
+["8","Proximity to markets is very important to:",["Steel mills","Services such as restaurants and drugstores","Petrochemical plants","Mining"],1,"Services need to be near customers."],
+["8","Proximity to suppliers matters most for:",["Perishable goods, high transportation costs, bulky products","Software","Banking","Consulting"],0,"Exact slide list."],
+["8","Software firms cluster in Silicon Valley because of:",["Natural resources of land","Talent resources of graduates and nearby venture capitalists","Cheap energy","Low taxes"],1,"Table 8.3."],
+["8","In the factor-rating method, the final step is to:",["Assign weights","Develop a scale","Make a recommendation based on the highest point score","Plot the costs"],2,"Step 6."],
+["8","In the slide example, which country won the factor rating?",["Denmark (68.0)","France (70.4)","Both tied","Neither"],1,"France 70.4 > Denmark 68.0."],
+["8","Locational cost-volume analysis selects the location with:",["Highest factor score","Lowest total cost for expected production volume","Lowest fixed cost","Shortest distance"],1,"Step 3."],
+["8","Center-of-gravity assumes cost is directly proportional to:",["Labor and taxes","Distance and volume shipped","Fixed and variable cost","Population"],1,"Exact slide wording."],
+["8","Center of gravity x for stores at x = 30, 90, 130, 60 with volumes 2000, 1000, 1000, 2000:",["77.5","66.7","93.3","60.0"],1,"400,000 ÷ 6,000 = 66.7."],
+["8","The transportation model is a special class of:",["Regression","Linear programming problems","Simulation","Factor rating"],1,"Linear programming."],
+["8","La Quinta's final regression model had how many variables?",["35","8","4","51"],2,"Started with 35, ended with 4; R² = .51."],
+["8","Which country was ranked least corrupt (2017 CPI)?",["Denmark","Singapore","New Zealand","Switzerland"],2,"New Zealand, 89."],
+["8","Location A: FC 20,000, VC 10. Location B: FC 50,000, VC 5. Crossover volume?",["3,000","6,000","10,000","7,000"],1,"(50,000 − 20,000) ÷ (10 − 5) = 6,000."],
+["9","Which layout deals with low-volume, high-variety production (job shop)?",["Product-oriented","Process-oriented","Work-cell","Fixed-position"],1,"Process-oriented (hospitals, airports)."],
+["9","Building a ship uses which layout?",["Fixed-position","Process-oriented","Product-oriented","Warehouse"],0,"Product stays in place, workers come to it."],
+["9","\"Allocates display space and responds to customer behavior\":",["Office layout","Retail layout","Warehouse layout","Servicescape"],1,"Retail layout."],
+["9","\"Addresses trade-offs between space and material handling\":",["Warehouse layout","Office layout","Product layout","Work cell"],0,"Warehouse layout."],
+["9","The objective of retail layout is to maximize:",["Customer traffic","Profitability per square foot of floor space","Number of products","Shelf space"],1,"Exact slide wording."],
+["9","Manufacturers paying retailers to display their product is:",["Category management","Slotting","Cross-docking","Random stocking"],1,"Slotting fees."],
+["9","Lighting, sound, smell, and temperature are part of which servicescape element?",["Spatial layout and functionality","Signs, symbols, and artifacts","Ambient conditions","Category management"],2,"Ambient conditions = background characteristics."],
+["9","Materials moved directly from receiving to shipping without storage:",["Random stocking","Cross-docking","Customizing","ASRS"],1,"Cross-docking."],
+["9","Warehouse density varies ______ with the number of different items stored.",["Directly","Inversely","Not at all","Exponentially"],1,"Inversely: more SKUs, lower density."],
+["9","The first step of process layout design is to construct a:",["Precedence diagram","From-to matrix","Value-stream map","Service blueprint"],1,"From-to matrix = frequency/volume of movement between departments."],
+["9","Which is a requirement of work cells?",["Very low training","Testing (poka-yoke) at each station","Shared equipment with other cells","High variety of unrelated products"],1,"Four requirements: product families, training, self-contained, poka-yoke testing."],
+["9","A \"plant within a plant\" is a:",["Focused factory","Focused work center","Fixed-position layout","Fabrication line"],1,"Focused factory = separate facility."],
+["9","A fabrication line is:",["Paced by work tasks","Machine-paced","Balanced by moving tasks","Used only in services"],1,"Assembly lines are paced by work tasks; fabrication lines are machine-paced."],
+["9","Which is a DISADVANTAGE of product-oriented layouts?",["Rapid throughput","Work stoppage at any point ties up the whole operation","Easier training","Low variable cost per unit"],1,"Also: high volume required, lack of flexibility."],
+["9","480 minutes available per day, 60 units required. Cycle time?",["8 min","12 min","60 min","0.125 min"],0,"480 ÷ 60 = 8 minutes."],
+["9","Total task time 50 min, cycle time 8 min. Theoretical minimum workstations?",["6","6.25 → 7","5","8"],1,"50 ÷ 8 = 6.25, always round up → 7."],
+["11","The bullwhip effect occurs when:",["Suppliers are certified","Orders are relayed through the supply chain with fluctuations increasing at each step","Shipments are cross-docked","Inventory turnover is high"],1,"Exact definition."],
+["11","Which sourcing strategy is \"a middle ground between few suppliers and vertical integration\"?",["Joint ventures","Keiretsu networks","Virtual companies","Many suppliers"],1,"Keiretsu."],
+["11","Which strategy is commonly used for commodity products with purchasing based on price?",["Few suppliers","Many suppliers","Keiretsu","Vertical integration"],1,"Many suppliers compete with one another."],
+["11","Vertical integration towards the customer is:",["Backward integration","Forward integration","Outsourcing","Joint venture"],1,"Forward = towards the customer; backward = towards suppliers."],
+["11","Vertical integration is risky in industries with:",["Stable demand","Rapid technological change","Many suppliers","Low capital"],1,"Exact slide wording."],
+["11","\"Exceptionally lean performance, low capital investment, flexibility, and speed\" describes:",["Virtual companies","Keiretsu","Vertical integration","Few suppliers"],0,"Virtual companies."],
+["11","Withholding modification as long as possible is:",["Drop shipping","Postponement","Blanket orders","Standardization"],1,"Postponement."],
+["11","In the cost-based price model:",["Prices come from auctions","The supplier opens books","Competitive bidding is used","Prices are indexed"],1,"Supplier opens books."],
+["11","Which negotiation strategy does NOT generally foster long-term relationships?",["Cost-based","Market-based","Competitive bidding","Contracting"],2,"Competitive bidding."],
+["11","Which shipping system is used for bulky, low-value cargo when cost matters more than speed?",["Airfreight","Trucking","Waterways","Pipelines"],2,"Waterways."],
+["11","Trucking's chief advantage is:",["Low cost","Flexibility","Speed over oceans","Large loads"],1,"Moves the vast majority of manufactured goods; chief advantage is flexibility."],
+["11","Sending returned products back up the supply chain for repair, reuse, recycling is:",["Closed-loop supply chain","Reverse logistics","Drop shipping","3PL"],1,"Return or reverse logistics. Closed-loop = proactive design of all forward and reverse flows."],
+["11","Cash-to-cash cycle time = ",["Inventory days of supply + days of receivables outstanding − days of payables outstanding","Total perfect orders ÷ total orders","Cost to plan + source + deliver + return","COGS ÷ inventory"],0,"SCOR asset management metric."],
+["11","Perfect order fulfillment measures which SCOR attribute?",["Responsiveness","Reliability","Agility","Costs"],1,"Reliability = total perfect orders ÷ total orders."],
+["11","Inventory $5M, COGS $40M. Inventory turnover?",["0.125","8","35","45"],1,"40 ÷ 5 = 8 times."],
+["11","Supplier certification has three stages:",["Qualification, education, certification","Selection, negotiation, contracting","Plan, source, make","Evaluation, development, negotiation"],0,"Qualification, education, certification."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={};try{store=JSON.parse(localStorage.getItem("omprep")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("omprep",JSON.stringify(store))}catch(e){}};
+
+/* flashcards */
+let deck=[],fi=0,known=0;
+const build=()=>{const ch=$("fch").value;deck=C.filter(c=>ch==="all"||c[0]===ch);fi=0;known=0;show()};
+const show=()=>{const c=deck[fi];if(!c){$("ff").textContent="Deck done!";$("fk").textContent="";$("fb").hidden=true;$("fstat").textContent="You marked "+known+" as known. Shuffle to go again.";return}
+$("fk").textContent="Chapter "+c[0]+" · tap to flip";$("ff").textContent=c[1];$("fb").textContent=c[2];$("fb").hidden=true;$("fstat").textContent="Card "+(fi+1)+" of "+deck.length+" · known: "+known};
+const flip=()=>{if(deck[fi])$("fb").hidden=!$("fb").hidden};
+$("fcard").addEventListener("click",flip);
+$("fcard").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}if(e.key==="ArrowRight"){fi++;show()}if(e.key==="ArrowLeft"&&fi>0){fi--;show()}});
+$("fgot").addEventListener("click",()=>{if(deck[fi]){known++;fi++;show()}});
+$("fagain").addEventListener("click",()=>{if(deck[fi]){deck.push(deck[fi]);fi++;show()}});
+$("fprev").addEventListener("click",()=>{if(fi>0){fi--;show()}});
+$("fshuf").addEventListener("click",()=>{deck=shuf(deck.length?deck:C);fi=0;known=0;show()});
+$("fch").addEventListener("change",build);
+build();
+
+/* quiz */
+let cur=[],right=0,done=0;
+const newRound=()=>{const ch=$("qch").value;cur=shuf(Q.filter(q=>ch==="all"||q[0]===ch)).slice(0,ch==="all"?25:15);right=0;done=0;
+$("qbox").innerHTML=cur.map((q,i)=>{const order=shuf(q[2].map((_,k)=>k));return `<div class="qq" id="q${i}"><p>${i+1}. ${esc(q[1])} <span class="meta">(Ch ${q[0]})</span></p>${order.map(k=>`<label><input type="radio" name="r${i}" value="${k}">${esc(q[2][k])}</label>`).join("")}<div class="why">${esc(q[4])}</div></div>`}).join("");
+score()};
+const score=()=>{$("qscore").textContent=right+" / "+done;$("qleft").textContent=done<cur.length?(cur.length-done)+" left":(Math.round(100*right/cur.length)+"%  "+(right/cur.length>=.9?"Excellent, you're ready.":"Hit New round and go again."))};
+$("qbox").addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;const i=+inp.name.slice(1),box=$("q"+i);if(box.classList.contains("done"))return;
+const q=cur[i],pick=+inp.value;box.classList.add("done");done++;if(pick===q[3])right++;
+box.querySelectorAll("label").forEach(l=>{const v=+l.querySelector("input").value;if(v===q[3])l.classList.add("right");else if(v===pick)l.classList.add("wrong");l.querySelector("input").disabled=true});score()});
+$("qnew").addEventListener("click",newRound);$("qch").addEventListener("change",newRound);
+newRound();
+
+/* checklist */
+const K=["Name the 4 process strategies and give an example of each","Draw the volume–variety matrix with all 5 boxes","Define mass customization in his exact words + its 5 requirements","List the 6 equipment selection factors","Define flexibility (time, cost, customer value)","Explain flowchart vs time-function mapping vs VSM vs service blueprint","Say the 9 VSM steps in order","Name the 9 production technologies and one point for each","Compute a crossover point","List the 7 factors that affect location","Tangible vs intangible costs + operational hedging","Do a factor-rating table and pick the winner","Do a locational cost-volume problem","Compute center of gravity (x and y)","Transportation model: 3 bullets","Service location: 8 determinants + La Quinta's 4 variables","Name all 7 layout types with their exact definitions","5 supermarket layout ideas + 3 servicescapes","Slotting: 4 factors + 2 ethical issues","Cross-docking, random stocking (5 tasks), customizing (4)","6 process-layout steps (from-to matrix first)","Work cells: 4 requirements + 7 advantages","Focused work center vs focused factory","Fabrication line vs assembly line + 5 advantages / 3 disadvantages","Compute cycle time, minimum stations, efficiency","Define SCM in his exact words (objective + coordination)","Six sourcing strategies with key points","Bullwhip effect: definition, 3 issues, opportunities","Supplier evaluation → development → negotiation (3 models) → contracting","Centralized purchasing: 7 benefits","6 shipping systems with their main feature","3PL, reverse logistics, closed-loop supply chain","SCOR: Plan, Source, Make, Deliver, Return, Enable + 5 metrics","Compute % assets in inventory and inventory turnover"];
+const ck=store.ck||{};
+$("chk").innerHTML=K.map((k,i)=>`<li><label><input type="checkbox" id="ck${i}" ${ck[i]?"checked":""}>${esc(k)}</label></li>`).join("");
+$("chk").addEventListener("change",e=>{const i=+e.target.id.slice(2);ck[i]=e.target.checked;store.ck=ck;save()});
+}
+</script>
+</body>
+</html>
