@@ -1,0 +1,9 @@
+node_modules/
+raw/*
+!raw/.gitkeep
+broll/*
+!broll/.gitkeep
+references/*
+!references/.gitkeep
+projects/*
+!projects/.gitkeep

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editor · Claude Edit</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .beats { display:flex; flex-direction:column; gap:14px; flex:1; min-width:420px; }
+  .beat { display:flex; gap:14px; background:var(--navy); border-radius:12px; padding:12px; }
+  .beat video { width:170px; max-height:none; aspect-ratio:9/16; object-fit:cover; flex:none; }
+  .beat .side { flex:1; }
+  .beat .top { display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .beat .text { direction:rtl; font-size:17px; margin:4px 0 8px; }
+  .final { position:sticky; top:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Claude Edit</h1>
+  <nav><a href="roughcut.html">1 · Rough cut</a><a href="storyboard.html">2 · Storyboard</a><a href="editor.html" class="on">3 · Editor</a></nav>
+  <span class="sp"></span>
+  <span id="name" class="hint"></span>
+</header>
+<main class="row">
+  <div class="panel final">
+    <video id="final" controls width="340"></video>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="all">Render the whole video</button>
+      <span id="saved" class="hint"></span>
+    </div>
+    <p class="hint" style="max-width:340px">Each beat renders on its own. Change one beat and only that beat renders again;
+      the rest are <b>kept</b> from the cache, then the video is joined.</p>
+    <pre class="log" id="log" hidden style="max-width:340px"></pre>
+  </div>
+  <div class="beats" id="beats"></div>
+</main>
+<script src="common.js"></script>
+<script>
+let data, sb, last = {}, changed = new Set();
+const log = document.getElementById('log');
+function parseLog(text) {
+  const out = {};
+  for (const m of (text || '').matchAll(/^\s+(\w+)\s+(kept|updated)\s*$/gm)) out[m[1]] = m[2];
+  return out;
+}
+function render() {
+  const box = document.getElementById('beats'); box.innerHTML = '';
+  const stamp = Date.now();
+  for (const b of sb.beats) {
+    const h = data.renderState[b.id];
+    const status = changed.has(b.id) ? ['dirty', 'changed'] : last[b.id] ? [last[b.id], last[b.id]] : null;
+    const btn = CE.el('button', { class: 'ghost', onclick: () => job({ cmd: 'render', only: [b.id] }, [b.id]) }, 'Save & render this beat');
+    const badgeBox = CE.el('div', { class: 'top' }, CE.el('b', {}, b.id), CE.el('span', { class: 'hint' }, `${b.type} · ${CE.beatDur(b).toFixed(1)}s`),
+      status ? CE.el('span', { class: 'badge ' + status[0] }, status[1]) : null, CE.el('span', { style: 'flex:1' }), btn);
+    box.append(CE.el('div', { class: 'beat' },
+      h ? CE.el('video', { src: `/p/cache/beats/${h}.mp4?${stamp}`, controls: '', preload: 'metadata' }) : CE.el('video', {}),
+      CE.el('div', { class: 'side' },
+        badgeBox,
+        CE.el('div', { class: 'text' }, b.text || '—'),
+        CE.beatForm(b, () => {
+          changed.add(b.id); document.getElementById('saved').textContent = 'not saved';
+          const top = badgeBox.querySelector('.badge') || badgeBox.insertBefore(CE.el('span', { class: 'badge' }), badgeBox.children[2]);
+          top.className = 'badge dirty'; top.textContent = 'changed';
+        }))));
+  }
+}
+async function save() { const r = await CE.post('/api/storyboard', sb); document.getElementById('saved').textContent = r.ok ? 'saved ✓' : 'save failed'; }
+async function job(body, ids) {
+  await save();
+  const r = await CE.post('/api/run', body);
+  if (!r.ok) { alert(r.error); return; }
+  log.hidden = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  CE.pollJob(log, d => {
+    data = d; sb = d.storyboard; last = parseLog(d.job.log);
+    (ids || sb.beats.map(b => b.id)).forEach(id => changed.delete(id));
+    if (d.final && body.only == null) document.getElementById('final').src = '/p/' + d.final + '?' + Date.now();
+    render(); document.querySelectorAll('button').forEach(b => b.disabled = false);
+  });
+}
+document.getElementById('all').onclick = () => job({ cmd: 'render' });
+(async () => {
+  data = await CE.load();
+  document.getElementById('name').textContent = data.project.name;
+  if (!data.storyboard) { document.getElementById('beats').innerHTML = '<p>No storyboard yet. Make one on the storyboard page.</p>'; return; }
+  sb = data.storyboard;
+  if (data.final) document.getElementById('final').src = '/p/' + data.final + '?' + Date.now();
+  render();
+})();
+</script>
+</body>
+</html>

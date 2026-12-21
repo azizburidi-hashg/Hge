@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rough cut · Claude Edit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Claude Edit</h1>
+  <nav><a href="roughcut.html" class="on">1 · Rough cut</a><a href="storyboard.html">2 · Storyboard</a><a href="editor.html">3 · Editor</a></nav>
+  <span class="sp"></span>
+  <span id="name" class="hint"></span>
+</header>
+<main>
+  <div class="row">
+    <video id="v" controls width="360"></video>
+    <div class="panel" style="flex:1;min-width:320px">
+      <div class="stats" id="stats"></div>
+      <p class="hint">Green is kept. Red (pauses) and orange (retakes) are cut. Click a block to select it, press <b>K</b> or the button to keep or cut it,
+        drag a block's edge to move a cut. Tick <b>Play the cut</b> to hear it with the cuts.</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label><input type="checkbox" id="playcut" checked> Play the cut</label>
+        <button class="ghost" id="toggle">Keep / cut selected (K)</button>
+        <label class="hint">Zoom <input type="range" id="zoom" min="20" max="400" value="80"></label>
+        <span class="sp" style="flex:1"></span>
+        <span id="saved" class="hint"></span>
+        <button id="save">Save cut</button>
+        <a href="storyboard.html"><button class="ghost">Next: storyboard →</button></a>
+      </div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:var(--keep)"></i>kept</span><span><i style="background:var(--cut)"></i>pause</span><span><i style="background:var(--repeat)"></i>retake</span></div>
+    </div>
+  </div>
+  <div id="timeline-wrap"><canvas id="tl" height="170"></canvas></div>
+  <table><thead><tr><th>Keep</th><th>Time</th><th>Why</th><th style="text-align:right">Words</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script src="common.js"></script>
+<script>
+let data, cut, peaks, sel = null, pps = 80, dirty = false, drag = null;
+const v = document.getElementById('v'), cv = document.getElementById('tl'), ctx = cv.getContext('2d');
+const COLORS = { speech: '#2e9e5b', silence: '#c0392b', repeat: '#e67e22' };
+
+function stats() {
+  const kept = cut.segments.filter(s => s.keep).reduce((a, s) => a + s.end - s.start, 0);
+  const cuts = cut.segments.filter(s => !s.keep).length;
+  document.getElementById('stats').innerHTML =
+    `<span>Original <b>${CE.fmt(cut.duration)}</b></span><span>After the cut <b>${CE.fmt(kept)}</b></span><span>Cuts <b>${cuts}</b></span>`;
+}
+
+function draw() {
+  const H = cv.height, W = Math.ceil(cut.duration * pps) + 20;
+  cv.width = W;
+  ctx.fillStyle = '#05101f'; ctx.fillRect(0, 0, W, H);
+  for (const s of cut.segments) {
+    const x = s.start * pps, w = (s.end - s.start) * pps;
+    ctx.fillStyle = (s.keep ? COLORS.speech : COLORS[s.reason] || COLORS.silence) + (s.keep ? '55' : '40');
+    ctx.fillRect(x, 18, w, H - 18);
+    if (s === sel) { ctx.strokeStyle = '#d4af6a'; ctx.lineWidth = 3; ctx.strokeRect(x + 1.5, 19.5, w - 3, H - 21); }
+    ctx.fillStyle = '#ffffff22'; ctx.fillRect(x, 18, 1, H - 18);
+  }
+  if (peaks) {
+    const mid = 18 + (H - 18) / 2, amp = (H - 26) / 2;
+    ctx.fillStyle = '#cfe3ff';
+    for (let i = 0; i < peaks.peaks.length; i++) {
+      const x = i / peaks.rate * pps, h = Math.max(1, peaks.peaks[i] * amp);
+      ctx.fillRect(x, mid - h, Math.max(1, pps / peaks.rate - 0.5), h * 2);
+    }
+  }
+  ctx.fillStyle = '#8fa3bd'; ctx.font = '11px system-ui';
+  const step = pps > 150 ? 1 : pps > 50 ? 2 : 5;
+  for (let t = 0; t <= cut.duration; t += step) { ctx.fillText(CE.fmt(t).replace(/\.\d+$/, ''), t * pps + 3, 12); ctx.fillRect(t * pps, 0, 1, 16); }
+  ctx.fillStyle = '#d4af6a'; ctx.fillRect(v.currentTime * pps, 0, 2, H);
+}
+
+function rows() {
+  const tb = document.getElementById('rows'); tb.innerHTML = '';
+  for (const s of cut.segments) {
+    if (s.reason === 'silence' && !s.text && !s.keep && s.end - s.start < 0.05) continue;
+    const cb = CE.el('input', { type: 'checkbox', ...(s.keep ? { checked: '' } : {}), onchange: () => { s.keep = cb.checked; changed(); } });
+    const tr = CE.el('tr', { class: (s === sel ? 'sel ' : '') + (s.keep ? '' : 'drop'), onclick: e => { if (e.target !== cb) select(s, true); } },
+      CE.el('td', {}, cb), CE.el('td', {}, `${CE.fmt(s.start)} – ${CE.fmt(s.end)}`), CE.el('td', {}, s.keep ? 'kept' : s.reason),
+      CE.el('td', { class: 'txt' }, s.text || '·'));
+    tb.append(tr);
+  }
+}
+
+function select(s, seek) { sel = s; if (seek) v.currentTime = s.start + 0.01; draw(); rows(); }
+function changed() { dirty = true; document.getElementById('saved').textContent = 'not saved'; stats(); draw(); rows(); }
+
+function hit(x) {
+  const t = x / pps;
+  for (let i = 0; i < cut.segments.length - 1; i++) {
+    const b = cut.segments[i].end * pps;
+    if (Math.abs(x - b) < 6) return { edge: i };
+  }
+  return { seg: cut.segments.find(s => t >= s.start && t < s.end) };
+}
+cv.addEventListener('mousedown', e => {
+  const x = e.offsetX, h = hit(x);
+  if (h.edge !== undefined) { drag = h.edge; return; }
+  if (h.seg) { select(h.seg, true); }
+});
+cv.addEventListener('mousemove', e => {
+  const h = hit(e.offsetX); cv.style.cursor = h.edge !== undefined || drag !== null ? 'ew-resize' : 'pointer';
+  if (drag === null) return;
+  const a = cut.segments[drag], b = cut.segments[drag + 1];
+  const t = Math.min(b.end - 0.03, Math.max(a.start + 0.03, e.offsetX / pps));
+  a.end = b.start = Math.round(t * 1000) / 1000; changed();
+});
+window.addEventListener('mouseup', () => { drag = null; });
+document.getElementById('toggle').onclick = () => { if (sel) { sel.keep = !sel.keep; changed(); } };
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return;
+  if (e.key === 'k' || e.key === 'K') { if (sel) { sel.keep = !sel.keep; changed(); } }
+  if (e.key === ' ') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+});
+document.getElementById('zoom').oninput = e => { pps = +e.target.value; draw(); };
+document.getElementById('save').onclick = async () => {
+  const r = await CE.post('/api/cut', cut);
+  dirty = false; document.getElementById('saved').textContent = r.ok ? 'saved ✓' : 'save failed';
+};
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+function loop() {
+  if (document.getElementById('playcut').checked && !v.paused) {
+    const t = v.currentTime, s = cut.segments.find(s => t >= s.start && t < s.end);
+    if (s && !s.keep) {
+      const next = cut.segments.find(x => x.keep && x.start >= s.end - 0.001);
+      if (next) v.currentTime = next.start; else v.pause();
+    }
+  }
+  draw();
+  const wrap = document.getElementById('timeline-wrap'), px = v.currentTime * pps;
+  if (!v.paused && (px < wrap.scrollLeft || px > wrap.scrollLeft + wrap.clientWidth - 40)) wrap.scrollLeft = px - 60;
+  requestAnimationFrame(loop);
+}
+
+(async () => {
+  data = await CE.load();
+  if (!data.cut) { document.querySelector('main').innerHTML = '<p>No rough cut yet. Run: <code>python editor/ce.py roughcut ' + data.project.name + '</code></p>'; return; }
+  cut = data.cut; peaks = data.peaks;
+  document.getElementById('name').textContent = data.project.name;
+  v.src = '/p/' + data.project.source;
+  stats(); rows(); loop();
+})();
+</script>
+</body>
+</html>

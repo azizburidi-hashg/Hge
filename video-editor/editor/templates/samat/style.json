@@ -1,0 +1,39 @@
+{
+  "name": "samat",
+  "description": "Samat Alsakan house style: navy and gold, Tajawal Arabic captions, warm grade, WhatsApp end card.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "Tajawal",
+  "colors": {
+    "navy": "#0d2645",
+    "navyDeep": "#081a31",
+    "gold": "#d4af6a",
+    "ink": "#ffffff",
+    "highlight": "#ffd54a",
+    "whatsapp": "#25d366"
+  },
+  "captions": {
+    "wordsPerChunk": 3,
+    "maxGap": 0.45,
+    "size": 82,
+    "bottom": 430,
+    "weight": 900
+  },
+  "video": {
+    "filter": "contrast(1.08) saturate(1.06) brightness(0.96)",
+    "vignette": 0.5
+  },
+  "motion": {
+    "ease": "back.out(1.7)",
+    "dur": 0.32
+  },
+  "brand": {
+    "name": "سمات السكن",
+    "subtitle": "للاستثمار العقاري",
+    "phone": "0555282922",
+    "whatsapp": "wa.me/966555282922",
+    "fal": "رخصة فال 1100304235",
+    "cta": "راسلنا واتساب"
+  }
+}

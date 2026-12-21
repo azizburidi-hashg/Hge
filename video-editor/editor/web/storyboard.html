@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storyboard · Claude Edit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Claude Edit</h1>
+  <nav><a href="roughcut.html">1 · Rough cut</a><a href="storyboard.html" class="on">2 · Storyboard</a><a href="editor.html">3 · Editor</a></nav>
+  <span class="sp"></span>
+  <span id="name" class="hint"></span>
+</header>
+<main>
+  <div class="panel" style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="hint" style="flex:1">One card per beat: a still from the middle of it, with its graphics. Change a card, save, then
+      <b>Remake previews</b>. <b>Start again from the cut</b> rebuilds the beats from your saved rough cut (your card edits are lost).</span>
+    <span id="saved" class="hint"></span>
+    <button id="save">Save</button>
+    <button class="ghost" id="previews">Remake previews</button>
+    <button class="ghost" id="rebuild">Start again from the cut</button>
+    <a href="editor.html"><button class="ghost">Next: editor →</button></a>
+  </div>
+  <pre class="log" id="log" hidden></pre>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="common.js"></script>
+<script>
+let data, sb, dirty = false;
+const saved = document.getElementById('saved'), log = document.getElementById('log');
+function render() {
+  const g = document.getElementById('grid'); g.innerHTML = '';
+  const stamp = Date.now();
+  for (const b of sb.beats) {
+    const has = data.stills.includes(b.id + '.png');
+    g.append(CE.el('div', { class: 'card' },
+      has ? CE.el('img', { class: 'thumb', src: `/p/stills/${b.id}.png?${stamp}` }) : CE.el('div', { class: 'thumb' }),
+      CE.el('div', { class: 'body' },
+        CE.el('div', { class: 'meta' }, CE.el('b', {}, b.id), CE.el('span', {}, `${b.type} · ${CE.beatDur(b).toFixed(1)}s`)),
+        CE.el('div', { class: 'text' }, b.text || '—'),
+        CE.beatForm(b, () => { dirty = true; saved.textContent = 'not saved'; }))));
+  }
+}
+async function save() { const r = await CE.post('/api/storyboard', sb); dirty = false; saved.textContent = r.ok ? 'saved ✓' : 'save failed'; }
+async function job(body) {
+  if (dirty) await save();
+  const r = await CE.post('/api/run', body);
+  if (!r.ok) { alert(r.error); return; }
+  log.hidden = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  CE.pollJob(log, async d => { data = d; sb = d.storyboard; render(); document.querySelectorAll('button').forEach(b => b.disabled = false); });
+}
+document.getElementById('save').onclick = save;
+document.getElementById('previews').onclick = () => job({ cmd: 'storyboard' });
+document.getElementById('rebuild').onclick = () => { if (confirm('Rebuild every beat from the cut? Card edits are lost.')) job({ cmd: 'storyboard', force: true }); };
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+(async () => {
+  data = await CE.load();
+  document.getElementById('name').textContent = data.project.name;
+  if (!data.storyboard) { document.getElementById('grid').innerHTML = '<p>No storyboard yet: press <b>Start again from the cut</b>.</p>'; sb = { beats: [] }; return; }
+  sb = data.storyboard; render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "claude-edit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude video editor for Samat Alsakan property reels: rough cut, storyboard, beat-by-beat render with HyperFrames.",
+  "scripts": {
+    "doctor": "python editor/ce.py doctor"
+  },
+  "dependencies": {
+    "@fontsource/tajawal": "5.3.1",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.59"
+  }
+}
