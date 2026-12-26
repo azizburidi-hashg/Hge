@@ -21,6 +21,7 @@ h3 { font-size: 17px; font-weight: 800; margin-top: 22px; }
 a { color: var(--blue); }
 p { margin: 0 0 1em; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+[hidden] { display: none !important; } /* .btn and other display rules must not undo the hidden attribute */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .row { display: flex; align-items: center; }
 .gap { gap: 10px; } .grow { flex: 1; } .between { justify-content: space-between; } .wrap-row { flex-wrap: wrap; }
