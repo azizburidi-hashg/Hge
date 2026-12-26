@@ -189,6 +189,7 @@
   }
   function showImage(url, name) {
     $('#imgOut').src = url; $('#imgDl').href = url; $('#imgDl').download = name;
+    $('#imgDl').hidden = inFrame; // the claude.ai viewer ignores download links, so visitors save the image itself
     openModal('#imgModal');
   }
   async function sharePoster() {
