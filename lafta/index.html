@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لافتة: إعلانك العقاري جاهز في ثوانٍ</title>
+<meta name="claude:search" content="لافتة (Lafta) أداة عربية لوسطاء العقار في السعودية: تلصق نص الإعلان العقاري كما وصلك في واتساب فتستخرج النوع والحي والمساحة والسعر، وتكتب نصاً جاهزاً لإنستقرام وتيك توك وسناب وإكس وواتساب ومواقع الإعلانات، وتصمم بوستر ستوري ومنشور قابلاً للتنزيل. صفحة بيضاء بشريط أزرق كوبالت ولمسة برتقالية، فيها الأداة والأسعار والأسئلة الشائعة. مولد إعلانات عقارية، مصمم بوستر عقار.">
+<meta name="description" content="الصق إعلانك العقاري كما وصلك، واحصل على نص لكل منصة وتصميم ستوري ومنشور جاهز للنشر. مجاناً وبدون تسجيل.">
+<meta property="og:title" content="لافتة: إعلانك العقاري جاهز في ثوانٍ">
+<meta property="og:description" content="من رسالة واتساب إلى نص لكل منصة وتصميم جاهز للنشر، مع خانات رخصة فال وترخيص الإعلان.">
+<meta name="theme-color" content="#1C3FD1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C3FD1'/%3E%3Crect x='12' y='14' width='40' height='26' rx='5' fill='%23fff'/%3E%3Crect x='29' y='40' width='6' height='14' fill='%23fff'/%3E%3Crect x='19' y='24' width='26' height='6' rx='3' fill='%23FF5A36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="لافتة">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><rect x="12" y="14" width="40" height="26" rx="5" fill="#fff"/><rect x="29" y="40" width="6" height="14" fill="#fff"/><rect x="19" y="24" width="26" height="6" rx="3" fill="#FF5A36"/></svg>
+      <span>لافتة</span>
+    </a>
+    <nav class="nav">
+      <a href="#tool">الأداة</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a>
+    </nav>
+    <span class="pro-badge" id="proBadge" hidden>احترافي</span>
+    <a class="btn small accent" href="#pricing" id="topBuy">اشترك</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>الصق الإعلان، واستلم التصميم.</h1>
+      <p class="lead">لافتة تحوّل نص الإعلان العقاري كما وصلك في واتساب إلى نص جاهز لكل منصة، وتصميم ستوري ومنشور قابل للتنزيل، مع خانات رخصة فال وترخيص الإعلان.</p>
+      <div class="cta-row">
+        <a class="btn accent big" href="#tool">جرّب الآن مجاناً</a>
+        <a class="btn ghost-light big" href="#pricing">الأسعار</a>
+      </div>
+      <ul class="facts">
+        <li>بدون تسجيل</li><li>يعمل من الجوال</li><li>كل شيء داخل متصفحك</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-label="مثال: رسالة واتساب تتحول إلى تصميم">
+      <div class="bubble">
+        <span class="bubble-tag">رسالة وصلتك</span>
+        <p id="heroRaw"></p>
+      </div>
+      <svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 20H8m0 0 12-12M8 20l12 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <canvas id="heroCanvas" class="hero-poster" width="1080" height="1920" role="img" aria-label="تصميم ستوري تم إنشاؤه من الرسالة"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="tool" class="tool">
+  <div class="wrap tool-grid">
+    <div class="panel" id="inPanel">
+      <div class="panel-head">
+        <h2>١. الصق الإعلان</h2>
+        <div class="samples" id="samples"></div>
+      </div>
+      <label class="sr" for="raw">نص الإعلان</label>
+      <textarea id="raw" rows="7" placeholder="الصق نص الإعلان هنا كما وصلك، أو اكتبه بنفسك"></textarea>
+      <p class="hint" id="sampleNote">نص تجريبي للتوضيح، والرقم فيه وهمي.</p>
+      <div class="row gap">
+        <button class="btn primary grow" id="parse" type="button">رتّب الإعلان</button>
+        <button class="btn ghost" id="clear" type="button">مسح</button>
+      </div>
+
+      <h2 class="mt">٢. راجع التفاصيل</h2>
+      <div class="grid3" id="form">
+        <div class="field"><label for="f-purpose">الغرض</label><select id="f-purpose"><option value="sale">للبيع</option><option value="rent">للإيجار</option><option value="invest">للاستثمار</option><option value="wanted">مطلوب</option></select></div>
+        <div class="field"><label for="f-type">النوع</label><select id="f-type"></select></div>
+        <div class="field"><label for="f-usage">الاستخدام</label><select id="f-usage"><option value="">غير محدد</option><option value="residential">سكني</option><option value="commercial">تجاري</option><option value="mixed">سكني تجاري</option><option value="agricultural">زراعي</option><option value="industrial">صناعي</option></select></div>
+        <div class="field"><label for="f-city">المدينة</label><input id="f-city" list="cities" autocomplete="off"></div>
+        <div class="field"><label for="f-district">الحي</label><input id="f-district" list="districts" autocomplete="off" placeholder="مثال: الياقوت"></div>
+        <div class="field"><label for="f-area">المساحة (م²)</label><input id="f-area" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="f-total">السعر الإجمالي (ريال)</label><input id="f-total" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="f-ppm">سعر المتر (ريال)</label><input id="f-ppm" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="f-priceNote">ملاحظة السعر</label><select id="f-priceNote"><option value="">بدون</option><option>قابل للتفاوض</option><option>نهائي</option><option>على السوم</option></select></div>
+        <div class="field rent-only"><label for="f-rentPeriod">مدة الإيجار</label><select id="f-rentPeriod"><option value="yearly">سنوي</option><option value="monthly">شهري</option><option value="daily">يومي</option></select></div>
+        <div class="field"><label for="f-facing">الواجهة</label><input id="f-facing" list="facings" autocomplete="off"></div>
+        <div class="field"><label for="f-streets">عرض الشارع (م)</label><input id="f-streets" autocomplete="off" placeholder="20 أو 30، 20"></div>
+        <div class="field"><label for="f-bedrooms">غرف النوم</label><input id="f-bedrooms" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="f-bathrooms">دورات المياه</label><input id="f-bathrooms" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="f-halls">الصالات</label><input id="f-halls" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="f-buildArea">مسطحات البناء (م²)</label><input id="f-buildArea" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="f-floor">الدور</label><input id="f-floor" list="floors" autocomplete="off"></div>
+        <div class="field"><label for="f-age">عمر العقار</label><input id="f-age" autocomplete="off" placeholder="جديد أو 5"></div>
+        <div class="field"><label for="f-income">الدخل السنوي (ريال)</label><input id="f-income" inputmode="decimal" autocomplete="off"></div>
+        <div class="field check"><input type="checkbox" id="f-corner"><label for="f-corner">زاوية</label></div>
+      </div>
+
+      <h3>المميزات</h3>
+      <div class="chips" id="feats"></div>
+      <div class="row gap mt-s">
+        <label class="sr" for="featAdd">ميزة أخرى</label>
+        <input id="featAdd" class="grow" placeholder="أضف ميزة أخرى" autocomplete="off">
+        <button class="btn ghost" id="featBtn" type="button">إضافة</button>
+      </div>
+
+      <h3>بيانات المعلن والترخيص</h3>
+      <div class="grid2">
+        <div class="field"><label for="f-name">اسم المعلن</label><input id="f-name" autocomplete="organization" placeholder="اسمك أو اسم المكتب"></div>
+        <div class="field"><label for="f-phone">جوال التواصل</label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX"></div>
+        <div class="field"><label for="f-fal">رقم رخصة فال</label><input id="f-fal" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="f-adLicense">رقم ترخيص الإعلان</label><input id="f-adLicense" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <p class="hint">يُحفظ الاسم والجوال ورخصة فال في جهازك لتعبئتها تلقائياً في الإعلان القادم.</p>
+
+      <h3>الصور</h3>
+      <div class="files">
+        <label class="file"><input type="file" id="photo" accept="image/*"><span>صورة العقار</span><small id="photoName">اختياري</small></label>
+        <label class="file"><input type="file" id="qr" accept="image/*"><span>رمز QR للإعلان</span><small id="qrName">من منصة الترخيص</small></label>
+        <label class="file pro-lock" id="logoLabel"><input type="file" id="logo" accept="image/*"><span>شعارك</span><small id="logoName">في الباقة الاحترافية</small></label>
+      </div>
+
+      <div class="check-card">
+        <h3>قبل النشر</h3>
+        <ul class="checklist" id="checklist"></ul>
+        <p class="hint">الإعلان العقاري يحتاج عادةً اسم المعلن ورقم ترخيص الإعلان ورقم رخصة فال للوسيط. لافتة تذكّرك بها فقط ولا تضمن التوافق النظامي؛ راجع آخر اشتراطات <a href="https://rega.gov.sa" target="_blank" rel="noopener">الهيئة العامة للعقار</a>.</p>
+      </div>
+    </div>
+
+    <div class="panel out" id="outPanel">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab on" id="tab-text" aria-selected="true" type="button">النصوص</button>
+        <button role="tab" class="tab" id="tab-design" aria-selected="false" type="button">التصميم</button>
+      </div>
+
+      <div id="pane-text">
+        <div class="scroll plats" id="plats"></div>
+        <div class="row gap wrap-row opts">
+          <label class="sel"><span>الأسلوب</span><select id="tone"><option value="market">تسويقي</option><option value="formal">رسمي</option></select></label>
+          <label class="tog"><input type="checkbox" id="emoji" checked><span>إيموجي</span></label>
+          <label class="tog"><input type="checkbox" id="digits"><span>أرقام هندية ١٢٣</span></label>
+          <button class="btn ghost small" id="variant" type="button">صياغة أخرى</button>
+        </div>
+        <label class="sr" for="out">النص الجاهز</label>
+        <textarea id="out" rows="16" spellcheck="false"></textarea>
+        <div class="row gap between">
+          <span class="count" id="count"></span>
+          <button class="btn primary" id="copy" type="button">نسخ النص</button>
+        </div>
+      </div>
+
+      <div id="pane-design" hidden>
+        <div class="seg" id="sizes"></div>
+        <div class="scroll tpls" id="tpls"></div>
+        <div class="preview" id="preview">
+          <canvas id="poster" width="1080" height="1920" role="img" aria-label="معاينة التصميم"></canvas>
+          <span class="lock-tag" id="lockTag" hidden>قالب احترافي: للمعاينة فقط</span>
+        </div>
+        <div class="row gap wrap-row opts">
+          <label class="color"><input type="color" id="color" value="#1C3FD1"><span>لون التصميم</span></label>
+          <label class="tog"><input type="checkbox" id="showPrice" checked><span>السعر</span></label>
+          <label class="tog"><input type="checkbox" id="showPhone" checked><span>الجوال</span></label>
+          <label class="tog"><input type="checkbox" id="showQR" checked><span>رمز QR</span></label>
+        </div>
+        <div class="row gap">
+          <button class="btn accent grow" id="dl" type="button">تنزيل التصميم</button>
+          <button class="btn ghost" id="share" type="button" hidden>مشاركة</button>
+        </div>
+        <p class="hint" id="wmNote">التصميم المجاني يحمل سطراً صغيراً «صُمّم بـ لافتة». الباقة الاحترافية تزيله وتضيف شعارك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>ثلاث خطوات، ولا شيء غيرها</h2>
+    <ol class="steps">
+      <li><b>الصق</b><span>الإعلان كما وصلك من واتساب أو قروب الوسطاء، أو اكتبه بنفسك.</span></li>
+      <li><b>راجع</b><span>لافتة تستخرج النوع والحي والمساحة والسعر والواجهة والشارع والمميزات، وتعدّل ما تشاء.</span></li>
+      <li><b>انشر</b><span>انسخ النص المناسب لكل منصة، ونزّل التصميم بمقاس الستوري أو المنشور.</span></li>
+    </ol>
+    <div class="gets">
+      <h3>ما الذي تحصل عليه من كل إعلان</h3>
+      <ul class="tags" id="gets"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <h2>الأسعار</h2>
+    <p class="lead dark">ابدأ مجاناً بلا حدود. اشترك عندما تريد تصميماً باسمك وشعارك وبدون علامة لافتة.</p>
+    <div class="plans" id="plans"></div>
+    <div class="activate" id="activateBox">
+      <h3>لديك كود تفعيل؟</h3>
+      <div class="row gap">
+        <label class="sr" for="code">كود التفعيل</label>
+        <input id="code" class="grow" placeholder="الصق الكود الذي وصلك" autocomplete="off" spellcheck="false" dir="ltr">
+        <button class="btn primary" id="activate" type="button">تفعيل</button>
+      </div>
+      <p class="hint" id="codeMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>هل أحتاج إلى تسجيل أو تنزيل تطبيق؟</summary><p>لا. افتح الرابط من جوالك أو جهازك وابدأ مباشرة.</p></details>
+    <details><summary>أين تذهب بيانات إعلاناتي؟</summary><p>تبقى في متصفحك. لافتة تعمل كلها داخل جهازك ولا ترسل نص إعلانك أو صورك إلى أي خادم. لا يُرسل شيء إلا إذا أرسلت أنت طلب اشتراك.</p></details>
+    <details><summary>هل تضمن لافتة توافق إعلاني مع اشتراطات الهيئة العامة للعقار؟</summary><p>لا. لافتة تذكّرك بالبيانات المطلوبة عادةً وتضعها في النص والتصميم، والمسؤولية النظامية على المعلن. راجع آخر اشتراطات الهيئة قبل النشر.</p></details>
+    <details><summary>كيف أفعّل الباقة الاحترافية؟</summary><p>اختر الباقة وأرسل الطلب عبر واتساب. بعد الدفع يصلك كود تفعيل تلصقه في خانة «لديك كود تفعيل؟» فيعمل فوراً.</p></details>
+    <details><summary>هل يعمل الكود على أكثر من جهاز؟</summary><p>نعم، الصق الكود نفسه على جوالك وجهازك.</p></details>
+    <details><summary>هل أستطيع إيقاف الاشتراك الشهري؟</summary><p>نعم. الاشتراك الشهري يُدفع شهراً بشهر، ويتوقف عندما لا تجدده.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand light" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><rect x="12" y="14" width="40" height="26" rx="5" fill="#fff"/><rect x="29" y="40" width="6" height="14" fill="#fff"/><rect x="19" y="24" width="26" height="6" rx="3" fill="#FF5A36"/></svg><span>لافتة</span></a>
+      <p>أداة الإعلان العقاري لوسطاء السعودية.</p>
+    </div>
+    <div class="foot-links">
+      <a id="contactWa" href="#" target="_blank" rel="noopener">تواصل معنا واتساب</a>
+      <span id="contactNum" dir="ltr"></span>
+      <a id="shareApp" href="#" target="_blank" rel="noopener">أرسل لافتة لزميل</a>
+    </div>
+    <p class="copy">© 2026 لافتة</p>
+  </div>
+</footer>
+
+<div class="modal" id="buy" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <button class="x" id="buyClose" type="button" aria-label="إغلاق">×</button>
+    <h2 id="buyTitle">الاشتراك في لافتة الاحترافية</h2>
+    <p class="hint" id="buyWhy"></p>
+    <div class="plan-pick" id="planPick"></div>
+    <div class="grid2">
+      <div class="field"><label for="b-name">الاسم</label><input id="b-name" autocomplete="name"></div>
+      <div class="field"><label for="b-phone">الجوال</label><input id="b-phone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX"></div>
+    </div>
+    <div class="field"><label for="b-fal">رقم رخصة فال (اختياري)</label><input id="b-fal" inputmode="numeric" autocomplete="off"></div>
+    <div class="row gap mt-s">
+      <a class="btn primary grow" id="b-wa" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+      <a class="btn accent" id="b-pay" href="#" target="_blank" rel="noopener" hidden>ادفع الآن</a>
+    </div>
+    <p class="hint">بعد الدفع يصلك كود التفعيل على واتساب. واتساب المبيعات: <span id="salesNum" dir="ltr"></span></p>
+  </div>
+</div>
+
+<div class="modal" id="imgModal" hidden>
+  <div class="sheet img-sheet" role="dialog" aria-modal="true" aria-labelledby="imgTitle">
+    <button class="x" id="imgClose" type="button" aria-label="إغلاق">×</button>
+    <h2 id="imgTitle">احفظ التصميم</h2>
+    <p class="hint">على الجوال: اضغط مطولاً على الصورة واختر «حفظ الصورة». على الكمبيوتر: زر الفأرة الأيمن ثم «حفظ الصورة».</p>
+    <img id="imgOut" alt="التصميم الجاهز">
+    <a class="btn primary" id="imgDl" href="#" download="lafta.png">تنزيل الملف</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<datalist id="cities"></datalist>
+<datalist id="districts"></datalist>
+<datalist id="facings"><option value="شمالية"><option value="جنوبية"><option value="شرقية"><option value="غربية"><option value="شمالية شرقية"><option value="شمالية غربية"><option value="جنوبية شرقية"><option value="جنوبية غربية"></datalist>
+<datalist id="floors"><option value="الأرضي"><option value="الأول"><option value="الثاني"><option value="الثالث"><option value="الرابع"><option value="العلوي"><option value="الأخير"></datalist>
+
+<script src="config.js"></script>
+<script src="parser.js"></script>
+<script src="copy.js"></script>
+<script src="poster.js"></script>
+<script src="license.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
