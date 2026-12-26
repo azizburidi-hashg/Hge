@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت الخمسين دولار</title>
+<meta name="claude:search" content="Arabic status page for a paper-money crypto trading bot. Shows the balance of three separate $50 accounts (BTC, ETH, SOL), a price chart for each with its buy or stop level, and the list of trades. Steel-grey control panel look. Also: trading bot dashboard, portfolio monitor.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0c0e10,#f1f4f6);--soft:light-dark(#3d464d,#aab4bc);--line:light-dark(#a9b3bb,#3a4248);--red:light-dark(#c91a10,#ff6257);--head:light-dark(#0c0e10,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+header,main{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header{background:var(--head);color:#fff}
+header>div,main>*{max-width:1100px;margin-inline:auto}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.15;font-weight:600}
+header p{margin:12px 0 0;color:#cfd6dc}
+bdi,.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px 32px;padding-block:28px;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:18px}
+.big{font-size:clamp(38px,7vw,56px);line-height:1.1;font-weight:600;display:block;text-align:right}
+section p{margin:6px 0 0}.soft{color:var(--soft)}
+svg{width:100%;height:190px;display:block;direction:ltr;touch-action:pan-y}
+svg text{font:13px "IBM Plex Sans Arabic",Tahoma,sans-serif;fill:var(--ink)}
+.tip{min-height:24px;font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){section{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+</style></head><body>
+<header><div><h1 id="title">جاري تحميل الأرصدة</h1><p id="sub"></p></div></header>
+<main><div id="coins"></div>
+<h2 style="margin-top:32px">الصفقات المقفلة</h2><div id="trades"></div>
+<p class="soft">الفلوس وهمية والأسعار حقيقية من Binance. البوت يقرر مرة كل 4 ساعات، والصفحة تتجدد بعدها، يعني السعر هنا مو لحظي. كل عملة لها حساب منفصل بدأ بـ<bdi>$50</bdi>، وإذا نزل عن <bdi>$5</bdi> يتوقف نهائياً.</p></main>
+<script>{
+const $=i=>document.getElementById(i),usd=(x,d=2)=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),
+b=x=>`<bdi>${x}</bdi>`,names={BTC:'بيتكوين',ETH:'إيثيريوم',SOL:'سولانا'},
+when=t=>new Date(t*1000).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',hour:'numeric',minute:'2-digit'});
+const status=c=>c.dead?'مات. الرصيد أقل من الحد الأدنى للشراء.':
+ c.in_position?`داخل صفقة. اشترى بسعر ${b(usd(c.entry))}، ويبيع إذا نزل إلى ${b(usd(c.stop))}.`:
+ c.pending==='buy'?'قرر يشتري، والتنفيذ بسعر بداية الشمعة التالية.':
+ c.trend_up?`ينتظر. يشتري إذا أقفل السعر فوق ${b(usd(c.buy_above))}.`:
+ `ينتظر. الاتجاه نازل، وما يشتري إلا إذا انقلب صاعد وأقفل السعر فوق ${b(usd(c.buy_above))}.`;
+const draw=(svg,c)=>{const w=svg.clientWidth,h=190,p=c.closes,lv=c.in_position?c.stop:c.buy_above,v=p.map(x=>x[1]).concat(lv),
+ lo=Math.min(...v),hi=Math.max(...v),X=i=>6+i*(w-12)/(p.length-1),Y=x=>30+(hi-x)/(hi-lo||1)*(h-60),ly=Y(lv),below=lv===lo;
+ svg.innerHTML=c.dead?'':`<line x1="0" x2="${w}" y1="${ly}" y2="${ly}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>
+ <text x="6" y="${below?ly+19:ly-9}">${c.in_position?'حد البيع':'حد الشراء'} ${usd(lv)}</text>`;
+ svg.innerHTML+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" points="${p.map((x,i)=>X(i)+','+Y(x[1])).join(' ')}"/>
+ <circle class="dot" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" cx="${X(p.length-1)}" cy="${Y(p.at(-1)[1])}"/>`;
+ const tip=svg.nextElementSibling,dot=svg.querySelector('.dot'),show=i=>{dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p[i][1]));tip.innerHTML=`${when(p[i][0])}: ${b(usd(p[i][1]))}`};
+ show(p.length-1);
+ svg.onpointermove=svg.onpointerdown=e=>show(Math.max(0,Math.min(p.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-6)/(w-12)*(p.length-1)))));
+ svg.onpointerleave=()=>show(p.length-1)};
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const L=Object.entries(d.coins).filter(([k])=>names[k]),tot=L.reduce((s,[,c])=>s+c.equity,0),st=L.reduce((s,[,c])=>s+c.start,0),df=tot-st;
+ $('title').innerHTML=Math.abs(df)<.005?`الرصيد ${b(usd(tot))}، بدون ربح ولا خسارة`:`الرصيد ${b(usd(tot))}، ${df>0?'ربح':'خسارة'} ${b(usd(Math.abs(df)))}`;
+ $('sub').innerHTML=`فلوس وهمية. آخر تحديث ${when(d.updated)}.`;
+ $('coins').innerHTML=L.map(([k,c])=>`<section><div><h2>${names[k]}</h2><span class="big n">${usd(c.equity)}</span><p>${status(c)}</p></div><div><svg role="img" aria-label="سعر ${names[k]} آخر 10 أيام"></svg><div class="tip"></div></div></section>`).join('');
+ const S=[...document.querySelectorAll('svg')],ro=new ResizeObserver(()=>S.forEach((s,i)=>draw(s,L[i][1])));S.forEach(s=>ro.observe(s));
+ const T=L.flatMap(([k,c])=>c.trades.map(t=>({k,...t}))).sort((a,z)=>z.ts-a.ts);
+ $('trades').innerHTML=T.length?`<table><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th><th>النتيجة</th></tr></thead><tbody>${T.map(t=>`<tr><td>${names[t.k]}</td><td>${b(usd(t.entry))}</td><td>${b(usd(t.exit))}</td><td>${t.pnl>=0?'ربح':'خسارة'} ${b(usd(Math.abs(t.pnl)))}</td></tr>`).join('')}</tbody></table>`:'<p>ما فيه صفقات مقفلة للحين.</p>';
+}).catch(()=>{$('title').textContent='ما قدرت أحمّل الأرصدة';$('sub').textContent='حدّث الصفحة وجرب مرة ثانية.'});
+}</script></body></html>

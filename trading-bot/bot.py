@@ -4,7 +4,7 @@ import json
 import os
 import time
 from datetime import datetime, timezone
-from brains import GrokBrain, TrendBrain
+from brains import GrokBrain, TrendBrain, ema
 from data import PERIOD, candles, load_csv
 from engine import Engine, State
 
@@ -48,7 +48,25 @@ def step(coin, brain):
     with open(sfile + ".tmp", "w") as f:
         json.dump({"source": source, "state": state.to_dict()}, f, indent=1)
     os.replace(sfile + ".tmp", sfile)
+    save_page(coin, state, bars)
     return source, state, eng.events
+
+
+def save_page(coin, s, bars):
+    """Refresh this coin in page/data.json, the data behind the web page."""
+    os.makedirs(os.path.join(HERE, "page"), exist_ok=True)
+    f = os.path.join(HERE, "page", "data.json")
+    d = load_json(f) if os.path.exists(f) else {"coins": {}}
+    closes = [b.close for b in bars[-200:]]
+    d["updated"] = int(time.time())
+    d["coins"][coin] = {
+        "equity": s.equity(), "start": s.start, "price": bars[-1].close, "closed_at": bars[-1].ts + PERIOD,
+        "in_position": bool(s.qty), "entry": s.entry, "stop": s.stop, "dead": s.dead,
+        "pending": s.pending["action"] if s.pending else None,
+        "buy_above": max(b.high for b in bars[-20:]), "trend_up": ema(closes, 20) > ema(closes, 100),
+        "closes": [[b.ts + PERIOD, b.close] for b in bars[-60:]], "trades": s.trades[-20:]}
+    with open(f, "w") as h:
+        json.dump(d, h)
 
 
 def report(name, s):

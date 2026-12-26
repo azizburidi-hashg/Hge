@@ -35,6 +35,11 @@ flat = lambda t: Bar(t, 100, 101, 99, 100)
 
 
 class T(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(bot, "save_page")
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_fills_next_open_and_1x_never_borrows(self):
         e = run(Script(BUY), [flat(1), Bar(2, 110, 111, 109, 110)], all_in=True)
         self.assertAlmostEqual(e.s.entry, 110 * (1 + engine.SLIPPAGE))
