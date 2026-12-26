@@ -222,8 +222,8 @@
       <p>أداة الإعلان العقاري لوسطاء السعودية.</p>
     </div>
     <div class="foot-links">
-      <a id="contactWa" href="#" target="_blank" rel="noopener">تواصل معنا واتساب</a>
-      <span id="contactNum" dir="ltr"></span>
+      <a id="contactWa" href="#" target="_blank" rel="noopener" hidden>تواصل معنا واتساب</a>
+      <span id="contactNum" dir="ltr" hidden></span>
       <a id="shareApp" href="#" target="_blank" rel="noopener">أرسل لافتة لزميل</a>
     </div>
     <p class="copy">© 2026 لافتة</p>
@@ -242,10 +242,11 @@
     </div>
     <div class="field"><label for="b-fal">رقم رخصة فال (اختياري)</label><input id="b-fal" inputmode="numeric" autocomplete="off"></div>
     <div class="row gap mt-s">
-      <a class="btn primary grow" id="b-wa" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+      <a class="btn primary grow" id="b-wa" href="#" target="_blank" rel="noopener" hidden>إرسال الطلب عبر واتساب</a>
       <a class="btn accent" id="b-pay" href="#" target="_blank" rel="noopener" hidden>ادفع الآن</a>
     </div>
-    <p class="hint">بعد الدفع يصلك كود التفعيل على واتساب. واتساب المبيعات: <span id="salesNum" dir="ltr"></span></p>
+    <p class="hint" id="buyClosed" hidden>الاشتراك يفتح قريباً. القوالب المجانية متاحة لك الآن بلا حدود.</p>
+    <p class="hint" id="salesHint" hidden>بعد الدفع يصلك كود التفعيل. <span id="salesVia"></span> <span id="salesNum" dir="ltr"></span></p>
   </div>
 </div>
 

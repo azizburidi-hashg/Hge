@@ -10,6 +10,10 @@ What is realistic: brokers post ads every day, and every ad needs text for sever
 
 Targets for week 1 (targets, not predictions): 300 people try it, 30 subscription requests on WhatsApp, 10 paid.
 
+## If you want to stay anonymous
+
+The app shows no person, office or number. To keep it that way: launch from new accounts made only for Lafta (Instagram, TikTok, X, Snapchat), skip messages to people who know you, and put a WhatsApp number or email that is not linked to you in `config.js`. Payment pages and bank transfers still show the receiving account's legal name, and Saudi Arabia's E-Commerce Law asks online sellers to disclose certain details, so fully anonymous selling may not be possible. Check before you take money.
+
 ## Morning checklist (about an hour)
 
 1. **Try it yourself.** Open the app link, paste one of your own real ads, download a poster. If a field is read wrong, tell me the ad and I'll fix the reader.

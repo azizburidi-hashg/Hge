@@ -252,14 +252,20 @@
       ${isPro() ? '<span class="hint">باقتك مفعّلة</span>' : `<button class="btn ${p.id === 'l' ? 'accent' : 'primary'}" type="button" data-buy="${esc(p.id)}">اشترك</button>`}</div>`).join('');
   }
   function selectedPlan() { const r = $('input[name=plan]:checked'); return plans.find(p => p.id === (r && r.value)) || plans[0]; }
+  // no number or email is built in: the owner chooses a channel that is not linked to them in config.js
+  function contact() { return { wa: String(CFG.whatsapp || '').replace(/\D/g, ''), mail: String(CFG.email || '').trim() }; }
   function buyLink() {
     const p = selectedPlan(), name = $('#b-name').value.trim(), phone = $('#b-phone').value.trim(), fal = $('#b-fal').value.trim();
     const lines = ['السلام عليكم، أرغب في الاشتراك في لافتة', 'الباقة: ' + p.name + ' (' + p.price + ' ريال ' + p.per + ')'];
     if (name) lines.push('الاسم: ' + name);
     if (phone) lines.push('الجوال: ' + phone);
     if (fal) lines.push('رخصة فال: ' + fal);
-    $('#b-wa').href = 'https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(lines.join('\n'));
+    const { wa, mail } = contact(), send = $('#b-wa'), text = lines.join('\n');
+    send.hidden = !wa && !mail;
+    if (wa) { send.textContent = 'إرسال الطلب عبر واتساب'; send.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text); }
+    else if (mail) { send.textContent = 'إرسال الطلب بالبريد'; send.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('اشتراك لافتة: ' + p.name) + '&body=' + encodeURIComponent(text); }
     const pay = $('#b-pay'); pay.hidden = !p.payLink; if (p.payLink) pay.href = p.payLink;
+    $('#buyClosed').hidden = !!(wa || mail || p.payLink);
   }
   function openBuy(why, planId) {
     $('#buyWhy').textContent = why || 'كل القوالب، بدون علامة لافتة، وشعارك على كل تصميم.';
@@ -296,10 +302,10 @@
     $('#sizes').innerHTML = Object.keys(PO.SIZES).map(k => `<button type="button" data-size="${k}"${k === S.ui.size ? ' class="on"' : ''}>${esc(PO.SIZES[k][2])}</button>`).join('');
     renderTemplates();
     $('#gets').innerHTML = ['نص إنستقرام', 'رسالة واتساب منسقة', 'وصف تيك توك', 'سطور سناب', 'تغريدة ضمن 280 حرفاً', 'نص رسمي', 'عنوان ووصف لمواقع الإعلانات', 'نسخة إنجليزية', 'سكربت ريلز 15 ثانية', 'هاشتاقات المدينة والحي', 'تصميم ستوري ومنشور ومربع'].map(x => `<li>${esc(x)}</li>`).join('');
-    const wa = String(CFG.whatsapp || '').replace(/\D/g, '');
-    $('#contactWa').href = 'https://wa.me/' + wa;
-    $('#contactNum').textContent = '+' + wa;
-    $('#salesNum').textContent = '+' + wa;
+    const { wa, mail } = contact();
+    $('#contactWa').hidden = $('#contactNum').hidden = $('#salesHint').hidden = !wa && !mail;
+    if (wa) { $('#contactWa').href = 'https://wa.me/' + wa; $('#contactNum').textContent = $('#salesNum').textContent = '+' + wa; $('#salesVia').textContent = 'واتساب المبيعات:'; }
+    else if (mail) { $('#contactWa').href = 'mailto:' + mail; $('#contactWa').textContent = 'راسلنا بالبريد'; $('#contactNum').textContent = $('#salesNum').textContent = mail; $('#salesVia').textContent = 'بريدنا:'; }
     const here = location.protocol.startsWith('http') ? location.href.split('#')[0] : '';
     $('#shareApp').href = 'https://wa.me/?text=' + encodeURIComponent('جرّب لافتة: الصق إعلانك العقاري واحصل على نص لكل منصة وتصميم جاهز للنشر، مجاناً' + (CFG.siteDomain ? ' https://' + CFG.siteDomain : here ? ' ' + here : ''));
     $('#share').hidden = !(navigator.canShare && navigator.share && !inFrame);

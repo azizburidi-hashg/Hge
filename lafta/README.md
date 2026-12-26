@@ -41,12 +41,22 @@ After you have a domain, put it in `config.js` as `siteDomain` (for example `laf
 
 ## Configure (`config.js`)
 
-- `whatsapp`: the number that receives subscription requests, in international format without `+` (it is set to your business number from the Samat app config; change it if you want a separate number).
+- `whatsapp` / `email`: where subscription requests go. Both are **empty**, so no number or email shows anywhere and the subscribe window says subscriptions open soon. To sell anonymously, use a WhatsApp number or an email that is not linked to you or your office (WhatsApp format: international, without `+`).
 - `plans`: name, price in SAR, how many days a code lasts (`0` = lifetime), and `payLink`. Paste a Moyasar or Tap payment link there and the subscribe window shows a "pay now" button next to WhatsApp. Leave it empty to take payment by bank transfer through WhatsApp.
 - `licensePublicKey`: the public half of your signing key. It is safe to publish.
 - `supabase`: leave empty, or see below.
 
 The founders plan says "لأول 100 مشترك فقط" (first 100 subscribers only). Keep that promise: count founders codes in the owner panel's log and delete that plan from `config.js` at 100.
+
+## Staying anonymous
+
+The app itself names no person, office or number. Things that can still reveal the owner:
+
+- **Payment**: payment-gateway pages and bank transfers show the legal name of the account that receives the money.
+- **The law**: Saudi Arabia's E-Commerce Law (article 6) requires online sellers to disclose certain details on their store. Check what applies before selling anonymously.
+- **Where it is hosted**: a shared claude.ai artifact may show the account that made it (not checked). A static host such as Netlify under a neutral site name shows nothing about you.
+- **This repository** is public under your GitHub username. Make it private if you don't want the code linked to you.
+- **Sending codes**: the owner panel's WhatsApp button sends from whatever WhatsApp you are logged into. Use the separate number, or copy the message into the separate email.
 
 ## How a sale works
 

@@ -8,7 +8,10 @@ window.LAFTA_CONFIG = {
   siteDomain: '',
 
   // Sales WhatsApp: digits only, international format, no + or 00.
-  whatsapp: '966555282922',
+  // Where subscription requests go. Leave both empty to hide them (the subscribe window then says it opens soon).
+  // To stay anonymous, use a WhatsApp number or an email that is NOT linked to you or your office.
+  whatsapp: '',
+  email: '',
 
   defaultCity: 'جدة',
 
