@@ -21,7 +21,7 @@ class TrendBrain:
     """Buy a breakout in an uptrend; leave on a trailing stop or trend break."""
     warmup = 200
 
-    def __init__(self, breakout=48, stop_atr=3.0):
+    def __init__(self, breakout=20, stop_atr=3.0):
         self.breakout, self.stop_atr = breakout, stop_atr
 
     def decide(self, bars, state):

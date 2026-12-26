@@ -5,7 +5,7 @@ import os
 import time
 from datetime import datetime, timezone
 from brains import GrokBrain, TrendBrain
-from data import candles, load_csv
+from data import PERIOD, candles, load_csv
 from engine import Engine, State
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -109,7 +109,7 @@ def main():
             raise SystemExit(1 if failed else 0)
         if not alive:
             return print("every account is dead")
-        time.sleep(60 if failed else 3600 - time.time() % 3600 + 20)
+        time.sleep(60 if failed else PERIOD - time.time() % PERIOD + 20)
 
 
 if __name__ == "__main__":

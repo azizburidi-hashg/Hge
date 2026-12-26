@@ -1,0 +1,20 @@
+{
+ "source": "binance",
+ "state": {
+  "start": 50.0,
+  "cash": 50.0,
+  "qty": 0.0,
+  "entry": 0.0,
+  "entry_equity": 0.0,
+  "stop": 0.0,
+  "pending": null,
+  "last_ts": 1798228800,
+  "last_price": 49907.12,
+  "first_price": 0.0,
+  "peak": 50.0,
+  "max_drawdown": 0.0,
+  "dead": false,
+  "bars": 0,
+  "trades": []
+ }
+}
