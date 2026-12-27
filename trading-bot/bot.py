@@ -59,6 +59,7 @@ def save_page(coin, s, bars):
     d = load_json(f) if os.path.exists(f) else {"coins": {}}
     closes = [b.close for b in bars[-200:]]
     d["updated"] = int(time.time())
+    d.pop("stopped", None)  # set by hand when updates are paused
     d["coins"][coin] = {
         "equity": s.equity(), "start": s.start, "price": bars[-1].close, "closed_at": bars[-1].ts + PERIOD,
         "in_position": bool(s.qty), "entry": s.entry, "stop": s.stop, "dead": s.dead,

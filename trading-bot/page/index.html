@@ -51,7 +51,7 @@ const draw=(svg,c)=>{const w=svg.clientWidth,h=190,p=c.closes,lv=c.in_position?c
 fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  const L=Object.entries(d.coins).filter(([k])=>names[k]),tot=L.reduce((s,[,c])=>s+c.equity,0),st=L.reduce((s,[,c])=>s+c.start,0),df=tot-st;
  $('title').innerHTML=Math.abs(df)<.005?`الرصيد ${b(usd(tot))}، بدون ربح ولا خسارة`:`الرصيد ${b(usd(tot))}، ${df>0?'ربح':'خسارة'} ${b(usd(Math.abs(df)))}`;
- $('sub').innerHTML=`فلوس وهمية. آخر تحديث ${when(d.updated)}.`;
+ $('sub').innerHTML=`فلوس وهمية. آخر تحديث ${when(d.updated)}.${d.stopped?' البوت موقوف، والصفحة ما عادت تتجدد.':''}`;
  $('coins').innerHTML=L.map(([k,c])=>`<section><div><h2>${names[k]}</h2><span class="big n">${usd(c.equity)}</span><p>${status(c)}</p></div><div><svg role="img" aria-label="سعر ${names[k]} آخر 10 أيام"></svg><div class="tip"></div></div></section>`).join('');
  const S=[...document.querySelectorAll('svg')],ro=new ResizeObserver(()=>S.forEach((s,i)=>draw(s,L[i][1])));S.forEach(s=>ro.observe(s));
  const T=L.flatMap(([k,c])=>c.trades.map(t=>({k,...t}))).sort((a,z)=>z.ts-a.ts);
