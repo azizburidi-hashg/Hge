@@ -8,13 +8,13 @@
   "entry_equity": 0.0,
   "stop": 0.0,
   "pending": null,
-  "last_ts": 1798300800,
-  "last_price": 49504.36,
+  "last_ts": 1798315200,
+  "last_price": 49345.75,
   "first_price": 49907.11,
   "peak": 50.0,
   "max_drawdown": 0.0,
   "dead": false,
-  "bars": 5,
+  "bars": 6,
   "trades": []
  }
 }
